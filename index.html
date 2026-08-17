@@ -1345,8 +1345,8 @@
     .event-rail {
       position:relative;
       display:grid;
-      grid-template-columns:repeat(5,1fr);
-      gap:12px;
+      grid-template-columns:repeat(6,minmax(0,1fr));
+      gap:10px;
       min-height:570px;
       padding-top:24px;
     }
@@ -1369,13 +1369,37 @@
     .event-card > * { position:relative; z-index:1; }
     .event-card.is-break { border-color:#e0a46e; background:linear-gradient(155deg,#fffaf2,#f4e8d8); }
     .event-card.is-break::before { background:#d6642b; border-color:#fff0dd; box-shadow:0 0 0 5px rgba(214,100,43,.12); }
-    .event-year { display:block; text-align:center; color:#087a9b; font-size:28px; line-height:1; font-weight:820; font-variant-numeric:tabular-nums; }
+    .event-card.is-latest {
+      border:2px solid #ee4e5d;
+      background:linear-gradient(155deg,#fffafa,#f7e4e8);
+      box-shadow:inset 0 1px 0 #fff,0 0 0 4px rgba(238,78,93,.10),0 18px 34px rgba(25,5,12,.30);
+    }
+    .event-card.is-latest::before { background:#ed4052; border-color:#ffe7ea; box-shadow:0 0 0 6px rgba(237,64,82,.16); }
+    .event-card.is-latest::after { color:#d9273c; opacity:.065; }
+    .event-year { display:block; text-align:center; color:#087a9b; font-size:28px; line-height:1.4; font-weight:820; font-variant-numeric:tabular-nums; }
     .event-card.is-break .event-year { color:#a74c1f; }
+    .event-card.is-latest .event-year { color:#c9263b; }
+    .event-progress-label {
+      align-self:center;
+      margin-top:9px;
+      padding:4px 9px;
+      border-radius:999px;
+      background:#d92e43;
+      color:#fff;
+      font-size:12px;
+      line-height:1.2;
+      font-weight:800;
+      letter-spacing:.08em;
+    }
     .event-card h3 { margin:16px 0 10px; color:#193f57; font-size:18px; line-height:1.38; text-align:center; }
+    .event-card.is-latest h3 { margin-top:10px; color:#8f2332; }
     .event-tags { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; }
     .event-tags span { padding:6px 8px; border:1px solid #c7dbe5; border-radius:7px; background:#edf6f8; color:#42677a; font-size:13px; line-height:1.3; font-weight:650; text-align:center; }
+    .event-card.is-latest .event-tags span { border-color:#efb5bd; background:#fff4f5; color:#752634; font-weight:760; }
     .event-boundary { margin-top:13px; padding:10px; border-radius:8px; background:#fff1df; color:#914915; font-size:13px; line-height:1.48; font-weight:700; }
+    .event-material-boundary { margin-top:13px; padding:10px; border-radius:8px; background:#fff0f2; color:#7d2633; font-size:13px; line-height:1.45; font-weight:700; }
     .event-source { min-height:44px; display:inline-flex; align-items:center; justify-content:center; align-self:center; margin-top:auto; padding:0 13px; border:1px solid #b8d2df; border-radius:9px; background:rgba(247,252,254,.76); color:#176d90; font-size:14px; font-weight:760; text-decoration:none; }
+    .event-source.is-material { border-color:#edb5bd; background:#fff7f8; color:#8a2938; text-align:center; line-height:1.3; }
     .event-source:hover { border-color:#43aac8; color:#075c81; }
     .event-source:focus-visible { outline:3px solid rgba(45,172,208,.35); outline-offset:2px; }
     #stage:not(.projection-compact) .event-tags { flex:1; flex-direction:column; flex-wrap:nowrap; align-items:stretch; justify-content:center; gap:10px; padding:10px 8px; }
@@ -1491,8 +1515,9 @@
     .projection-compact .trend-label strong { font-size:22px; }
     .projection-compact .trend-label span,.projection-compact .trend-value small,.projection-compact .trend-note { font-size:18px; }
     .projection-compact .trend-value { font-size:31px; }
-    .projection-compact .narrative-item,.projection-compact .event-tags span,.projection-compact .event-boundary { font-size:18px; }
+    .projection-compact .narrative-item,.projection-compact .event-tags span,.projection-compact .event-boundary,.projection-compact .event-material-boundary { font-size:18px; }
     .projection-compact .event-card h3 { font-size:22px; }
+    .projection-compact .event-progress-label { font-size:17px; }
     .projection-compact .event-source { min-height:62px; font-size:18px; }
     .projection-compact .method-scope { font-size:20px; }
     .projection-compact .method-list { font-size:19px; }
@@ -1526,8 +1551,9 @@
     .projection-low .trend-label strong { font-size:29px; }
     .projection-low .trend-label span,.projection-low .trend-value small,.projection-low .trend-note { font-size:24px; }
     .projection-low .trend-value { font-size:39px; }
-    .projection-low .narrative-item,.projection-low .event-tags span,.projection-low .event-boundary { font-size:24px; }
+    .projection-low .narrative-item,.projection-low .event-tags span,.projection-low .event-boundary,.projection-low .event-material-boundary { font-size:24px; }
     .projection-low .event-card h3 { font-size:29px; }
+    .projection-low .event-progress-label { font-size:23px; }
     .projection-low .event-source { min-height:84px; font-size:24px; }
     .projection-low .method-panel h3 { font-size:31px; }
     .projection-low .method-scope { font-size:27px; }
@@ -2278,7 +2304,7 @@
             <button type="button" data-annual-view="structure" aria-pressed="false">规模与结构</button>
             <button type="button" data-annual-view="events" aria-pressed="false">年度事件</button>
             <button type="button" data-annual-view="method" aria-pressed="false">口径与来源</button>
-            <span class="annual-tabs-note" id="annual-scroll-cue" aria-live="polite">数据不是科室绩效｜2023年设口径事件标记</span>
+            <span class="annual-tabs-note" id="annual-scroll-cue" aria-live="polite">数据不是科室绩效｜2023为口径事件｜2026为工作进展补充</span>
           </nav>
           <div class="annual-content" id="annual-content" tabindex="0"></div>
           <footer class="annual-source-track" id="annual-source-track" aria-label="五年年报官方来源"></footer>
@@ -2583,7 +2609,16 @@
         {year:2022,title:'贷款与服务政策调整',tags:['最高额度70/80万元','首套/二套首付20%/30%','跨省通办累计17项']},
         {year:2023,title:'铁路业务全面接收',tags:['铁路业务并入','多子女上浮20%','省内贷款一体化','提取支付首付款'],break:true},
         {year:2024,title:'就近办与交易便利化',tags:['最高额度80/90万元','既提又贷','全面异地贷款','二手房带押过户']},
-        {year:2025,title:'住房支持与线上联办强化',tags:['最高额度100/120万元','二孩+20%/三孩+30%','租房2400元/月','购房一件事网上联办']}
+        {year:2025,title:'住房支持与线上联办强化',tags:['最高额度100/120万元','二孩+20%/三孩+30%','租房2400元/月','购房一件事网上联办']},
+        {
+          year:2026,
+          title:'2026工作进展补充',
+          tags:['归集行扩增：由2家扩展至12家','物业费提取新政落地','全屋智能装修提取新政落地'],
+          kind:'work-material',
+          latest:true,
+          boundary:'首屏“受委托缴存银行2家”为年报披露口径，与本卡“归集行2→12”是否同口径待中心确认；全屋智能装修不等同一般家庭装修，适用范围以正式政策为准。',
+          sourceLabel:'用户提供的中心工作材料｜非年度报告'
+        }
       ],
       redLines:[
         '当年缴存额、提取额和贷款发放额是年度流量；缴存余额、贷款余额是年末存量；累计值是历年累计量，三类不得混算。',
@@ -2726,7 +2761,19 @@
       return `<div class="report-view">${reportScopeLine()}<div class="structure-grid"><section class="report-panel trend-panel"><div class="panel-heading"><strong>制度覆盖与资金运行</strong><span>年度规模、当年比率、年末比率分开解释</span></div><div class="panel-analysis"><span class="analysis-badge">事实＋计算</span><span>实缴单位五年增长53.0%，明显快于实缴职工9.1%；<span class="analysis-badge is-inference">汇总推断</span> 单位侧服务对象可能更分散。个贷率2023见顶后回落，提取率近两年约70%。</span></div>${trendRows(REPORT_DATA.scaleAndOperation)}<div class="trend-note">推断边界：不能仅凭单位数与职工数增速差认定小微企业增加。口径校验：2023年报资金运用率段首年份疑似误写，74.63%已由同报告贷款段及余额复核归入2023；铁路业务并入口径事件需结合观察。</div></section><section class="report-panel trend-panel"><div class="panel-heading"><strong>住房支持结构与资金存量</strong><span>结构指标与年末存量分开解释</span></div><div class="panel-analysis is-structure"><span class="analysis-badge">事实＋计算</span><span>首套、二手房和租房提取三项占比均高于2021年，但分母不同、不得相加；两项年末余额五年增幅均超过50%。</span></div>${trendRows([...REPORT_DATA.benefitStructure,...balances])}<div class="trend-note">口径边界：占比分属贷款职工、贷款笔数和提取金额；余额属于年末存量，不能与年度流量同轴相加。</div></section></div></div>`;
     }
     function renderEvents() {
-      return `<div class="report-view events-view">${reportScopeLine()}<div class="narrative-strip">${REPORT_DATA.narrative.map((text,index)=>`<article class="narrative-item"><strong>${String(index+1).padStart(2,'0')}</strong> ${esc(text)}</article>`).join('')}</div><div class="event-rail">${REPORT_DATA.events.map(event=>{const sourceIndex=REPORT_DATA.years.indexOf(event.year);return `<article class="event-card ${event.break?'is-break':''}" data-year="${event.year}"><span class="event-year">${event.year}</span><h3>${esc(event.title)}</h3><div class="event-tags">${event.tags.map(tag=>`<span>${esc(tag)}</span>`).join('')}</div>${event.break?'<div class="event-boundary">口径事件：2023年起市中心全面接收铁路公积金业务；前后变化不可全部解释为自然增长。</div>':''}<a class="event-source" href="${esc(REPORT_DATA.sources[sourceIndex])}" target="_blank" rel="noopener noreferrer">查看${event.year}年报 ↗</a></article>`;}).join('')}</div></div>`;
+      return `<div class="report-view events-view">${reportScopeLine()}<div class="narrative-strip">${REPORT_DATA.narrative.map((text,index)=>`<article class="narrative-item"><strong>${String(index+1).padStart(2,'0')}</strong> ${esc(text)}</article>`).join('')}</div><div class="event-rail">${REPORT_DATA.events.map(event=>{
+        const isMaterial=event.kind==='work-material';
+        const sourceIndex=REPORT_DATA.years.indexOf(event.year);
+        const classes=['event-card',event.break?'is-break':'',event.latest?'is-latest':''].filter(Boolean).join(' ');
+        const label=event.latest?'<span class="event-progress-label">最新重点进展</span>':'';
+        const boundary=event.break
+          ? '<div class="event-boundary">口径事件：2023年起市中心全面接收铁路公积金业务；前后变化不可全部解释为自然增长。</div>'
+          : (isMaterial?`<div class="event-material-boundary">${esc(event.boundary)}</div>`:'');
+        const source=isMaterial
+          ? `<span class="event-source is-material">${esc(event.sourceLabel)}</span>`
+          : `<a class="event-source" href="${esc(REPORT_DATA.sources[sourceIndex])}" target="_blank" rel="noopener noreferrer">查看${event.year}年报 ↗</a>`;
+        return `<article class="${classes}" data-year="${event.year}" data-event-kind="${isMaterial?'work-material':'annual-report'}"><span class="event-year">${event.year}</span>${label}<h3>${esc(event.title)}</h3><div class="event-tags">${event.tags.map(tag=>`<span>${esc(tag)}</span>`).join('')}</div>${boundary}${source}</article>`;
+      }).join('')}</div></div>`;
     }
     function sourceLedger() {
       return `<div class="source-ledger">${REPORT_DATA.years.map((year,index)=>`<a href="${esc(REPORT_DATA.sources[index])}" target="_blank" rel="noopener noreferrer"><strong>${year}</strong><span>南昌市住房公积金${year}年年度报告${year>=2024?'｜中心目录直链官方微信':''}</span><em>↗</em></a>`).join('')}<a href="${esc(SOURCES.annualIndex)}" target="_blank" rel="noopener noreferrer"><strong>归档</strong><span>南昌住房公积金管理中心信息公开年报目录</span><em>↗</em></a></div>`;
@@ -2751,7 +2798,7 @@
       const atEnd=annualContent.scrollTop+annualContent.clientHeight>=annualContent.scrollHeight-4;
       const needsScroll=scrollable&&!atEnd;
       annualScrollCue.classList.toggle('is-scrollable',needsScroll);
-      annualScrollCue.textContent=needsScroll?'可向下滚动查看完整内容 ↓':scrollable?'已显示完整内容｜数据不是科室绩效':'数据不是科室绩效｜2023年设口径事件标记';
+      annualScrollCue.textContent=needsScroll?'可向下滚动查看完整内容 ↓':scrollable?'已显示完整内容｜数据不是科室绩效':'数据不是科室绩效｜2023为口径事件｜2026为工作进展补充';
     }
 
     function render() {
@@ -2852,7 +2899,7 @@
       annualScene.setAttribute('inert','');
       annualScene.style.transition='none';
       annualScrollCue.classList.remove('is-scrollable');
-      annualScrollCue.textContent='数据不是科室绩效｜2023年设口径事件标记';
+      annualScrollCue.textContent='数据不是科室绩效｜2023为口径事件｜2026为工作进展补充';
       annualScene.style.visibility='hidden';
       annualScene.style.opacity='0';
       pageShell.inert=false;
