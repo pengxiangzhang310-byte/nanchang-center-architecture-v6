@@ -1,0 +1,2911 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>南昌中心管理和服务架构图｜2021—2025年报分析专题</title>
+  <!--
+    内容边界：仅纳入截至 2026-08-16 已确认的公开事实与明确标注的我方建议。
+    视觉判断：领导汇报首屏采用四域母图；点击只展开公开职责、地址、口径与证据。
+    安全边界：本文件不包含真实接口地址、IP、库表字段、密钥、日志或内部问题台账。
+  -->
+  <style>
+    :root {
+      --navy-950:#071422;
+      --navy-900:#0d263e;
+      --navy-800:#153a5d;
+      --ink:#153047;
+      --muted:#50677b;
+      --paper:#f4f7fa;
+      --white:#ffffff;
+      --line:#c9d5e1;
+      --line-dark:#9fb1c3;
+      --red:#e32b2f;
+      --service:#1976d2;
+      --digital:#007f8c;
+      --collab:#6750a4;
+      --risk:#a9560e;
+      --shadow:0 18px 44px rgba(7,20,34,.16);
+    }
+    * { box-sizing:border-box; }
+    html, body { width:100%; height:100%; margin:0; overflow:hidden; background:#050c14; }
+    body { font-family:"Microsoft YaHei","Microsoft YaHei UI","微软雅黑","PingFang SC","Noto Sans CJK SC",Arial,sans-serif; color:var(--ink); }
+    button, a { font:inherit; }
+    button { color:inherit; }
+    #viewport { position:fixed; inset:0; overflow:hidden; background:#050c14; }
+    .skip-link {
+      position:fixed; left:16px; top:16px; z-index:50; transform:translateY(-180%);
+      min-height:44px; display:flex; align-items:center; padding:0 16px; background:#fff; color:var(--navy-900);
+      border:2px solid var(--red); font-weight:700; text-decoration:none;
+    }
+    .skip-link:focus { transform:translateY(0); }
+    #stage {
+      position:absolute; left:50%; top:50%; width:1920px; height:1080px;
+      transform-origin:center center; overflow:hidden; background:var(--paper);
+      box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 90px rgba(0,0,0,.32);
+    }
+    .page-shell { height:1080px; }
+
+    .masthead {
+      height:154px; padding:22px 38px 15px; display:grid;
+      grid-template-columns:438px 1px 1fr 150px; grid-template-rows:62px 1fr;
+      column-gap:34px; background:var(--navy-950); color:#fff; position:relative; overflow:hidden;
+    }
+    .masthead::after {
+      content:""; position:absolute; right:-80px; top:-210px; width:670px; height:670px;
+      border:1px solid rgba(132,174,210,.12); border-radius:50%; box-shadow:0 0 0 78px rgba(113,158,198,.028),0 0 0 160px rgba(113,158,198,.024);
+      pointer-events:none;
+    }
+    .brand { grid-row:1 / 3; display:flex; align-items:flex-start; padding-top:8px; z-index:1; }
+    .brand img { width:388px; height:48.5px; display:block; }
+    .brand-rule { grid-row:1 / 3; width:1px; height:100px; align-self:center; background:rgba(255,255,255,.28); }
+    .title-wrap { z-index:1; min-width:0; }
+    .title-kicker { display:flex; align-items:center; gap:12px; font-size:15px; font-weight:700; letter-spacing:.16em; color:#b8d6ee; }
+    .title-kicker::before { content:""; width:34px; height:3px; background:var(--red); }
+    h1 { display:block; width:max-content; max-width:100%; margin:5px 0 0; font-size:41px; line-height:1.04; letter-spacing:0; font-weight:760; white-space:nowrap; }
+    .verified { z-index:1; text-align:right; padding-top:4px; }
+    .verified small { display:block; font-size:13px; letter-spacing:.15em; color:#a9c5dc; font-weight:700; }
+    .verified strong { display:block; margin-top:6px; font-size:23px; font-weight:650; }
+    .fact-line { grid-column:3 / 5; z-index:1; align-self:end; display:grid; grid-template-columns:94px 1fr; gap:14px; padding-top:8px; }
+    .fact-label { font-size:13px; letter-spacing:.08em; color:#f3a6a8; font-weight:750; padding-top:4px; white-space:nowrap; }
+    .fact-copy { font-size:18px; line-height:1.5; color:#e9f1f7; text-wrap:pretty; }
+
+    .governance-strip { height:59px; background:#eaf0f5; border-bottom:1px solid var(--line-dark); display:grid; grid-template-columns:218px 1fr 350px; align-items:center; padding:0 38px; gap:22px; }
+    .governance-heading .en { display:block; font-size:12px; letter-spacing:.15em; color:var(--muted); font-weight:750; }
+    .governance-heading strong { display:block; margin-top:3px; font-size:20px; color:var(--navy-900); }
+    .governance-node { min-width:0; min-height:44px; display:flex; align-items:center; justify-content:center; gap:17px; border:1px solid #a9bacc; background:#fff; cursor:pointer; padding:0 22px; transition:border-color 160ms ease,box-shadow 160ms ease,transform 160ms ease,background-color 160ms ease; }
+    .governance-node:hover { border-color:var(--navy-800); box-shadow:0 5px 16px rgba(13,38,62,.12); transform:translateY(-1px); }
+    .governance-node:active { background:#f3f7fa; transform:translateY(0); box-shadow:none; }
+    .governance-node:focus-visible { outline:3px solid rgba(227,43,47,.28); outline-offset:2px; }
+    .gov-party { font-size:17px; font-weight:760; color:var(--navy-900); white-space:nowrap; }
+    .gov-role { margin-left:8px; font-size:14px; color:var(--muted); font-weight:550; }
+    .gov-arrow { display:flex; align-items:center; gap:9px; color:var(--red); font-size:20px; font-weight:800; white-space:nowrap; }
+    .gov-arrow em { font-style:normal; font-size:13px; letter-spacing:.07em; color:#6a7d8f; border-bottom:1px dashed #788da0; padding-bottom:2px; }
+    .governance-note { font-size:14px; line-height:1.45; color:#52697e; }
+    .governance-note strong { color:var(--navy-900); }
+
+    .controls { height:61px; display:flex; align-items:center; padding:0 38px; gap:9px; background:#fff; border-bottom:1px solid var(--line); }
+    .control-label { font-size:14px; font-weight:760; color:#647a8e; margin-right:6px; letter-spacing:.05em; }
+    .control-label::before { content:""; display:inline-block; width:7px; height:7px; background:var(--red); margin-right:9px; vertical-align:1px; }
+    .control-separator { margin-left:auto; width:1px; height:32px; background:var(--line); }
+    .control-button { min-height:44px; min-width:64px; border:1px solid #b8c7d6; background:#fff; padding:0 15px; font-size:15px; font-weight:680; color:#314c66; cursor:pointer; transition:border-color 150ms ease,background-color 150ms ease,color 150ms ease,box-shadow 150ms ease,transform 150ms ease; }
+    .control-button:hover { border-color:var(--navy-800); background:#f4f7fa; }
+    .control-button[aria-pressed="true"] { background:var(--navy-900); border-color:var(--navy-900); color:#fff; }
+    .control-button:active { transform:translateY(1px); }
+    .control-button:focus-visible { outline:3px solid rgba(25,118,210,.25); outline-offset:2px; }
+    #reset-button { margin-left:4px; border-color:var(--red); color:var(--red); font-weight:760; }
+    #reset-button:hover { background:#fff1f1; }
+    .filter-status { min-width:196px; padding:7px 10px; border-left:2px solid #9eafbe; color:#52697d; font-size:12px; line-height:1.25; font-weight:700; white-space:nowrap; }
+    .filter-status.is-related { color:#8d4609; border-left-color:var(--risk); background:#fff8ee; }
+
+    .atlas { height:638px; padding:10px 38px 0; display:grid; grid-template-columns:920px 1fr; grid-template-rows:307px 307px; gap:14px; position:relative; }
+    .zone { background:#fff; border:1px solid var(--line-dark); min-width:0; min-height:0; transition:opacity 180ms ease,filter 180ms ease,box-shadow 180ms ease; position:relative; }
+    .zone::before { content:""; position:absolute; left:-1px; right:-1px; top:-1px; height:4px; background:var(--zone-color); }
+    .zone.is-view-muted { opacity:.32; filter:saturate(.45); }
+    .zone.is-view-focus { box-shadow:0 0 0 2px color-mix(in srgb,var(--zone-color) 48%,transparent),var(--shadow); z-index:2; }
+    .zone-header { height:52px; display:grid; grid-template-columns:50px 1fr auto; align-items:center; border-bottom:1px solid var(--line); }
+    .zone-mark { width:50px; height:51px; display:grid; place-items:center; color:#fff; font-size:24px; font-weight:800; background:var(--zone-color); }
+    .zone-title { padding-left:16px; min-width:0; display:flex; align-items:baseline; gap:14px; }
+    .zone-title strong { font-size:23px; color:var(--navy-900); }
+    .zone-title span { font-size:13px; color:#657a8d; font-weight:650; white-space:nowrap; }
+    .zone-count { padding-right:16px; color:var(--zone-color); font-size:14px; font-weight:760; }
+    .zone-body { height:253px; padding:12px; min-height:0; }
+    .management { --zone-color:var(--navy-800); }
+    .offline { --zone-color:var(--service); }
+    .digital { --zone-color:var(--digital); }
+    .external { --zone-color:var(--collab); }
+
+    .node { border:1px solid var(--line); background:#fff; text-align:left; cursor:pointer; transition:border-color 150ms ease,box-shadow 150ms ease,transform 150ms ease,opacity 150ms ease,filter 150ms ease,background-color 150ms ease; }
+    .node:hover { border-color:var(--zone-color); box-shadow:0 4px 14px rgba(13,38,62,.12); transform:translateY(-1px); }
+    .node:active { transform:translateY(0); box-shadow:none; }
+    .node:focus-visible { outline:3px solid color-mix(in srgb,var(--zone-color) 28%,transparent); outline-offset:2px; }
+    .filterable.is-muted { opacity:.26; filter:grayscale(.72); }
+    .filterable.is-match { border-color:var(--zone-color); box-shadow:inset 0 0 0 1px var(--zone-color); }
+
+    .management-grid { display:grid; grid-template-columns:246px 1fr; gap:12px; height:253px; }
+    .center-card { border:0; background:var(--navy-900); color:#fff; padding:15px 17px 13px; position:relative; overflow:hidden; display:flex; flex-direction:column; }
+    .center-card::after { content:""; position:absolute; width:190px; height:190px; border-radius:50%; right:-70px; bottom:-105px; background:rgba(0,151,167,.24); }
+    .center-card .eyebrow { font-size:12px; color:#94c4df; letter-spacing:.14em; font-weight:750; }
+    .center-card strong { display:block; margin-top:14px; font-size:27px; line-height:1.3; text-wrap:balance; }
+    .center-card p { margin:11px 0 6px; font-size:13px; line-height:1.55; color:#d7e5ef; }
+    .center-card .nature { position:relative; margin-top:auto; padding-top:6px; font-size:12px; font-weight:700; color:#fff; z-index:1; }
+    .clusters { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:10px; }
+    .cluster { border-top:3px solid var(--cluster); background:#f7f9fb; padding:9px 10px 10px; min-width:0; }
+    .cluster-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+    .cluster-head strong { font-size:16px; color:var(--navy-900); }
+    .cluster-head span { font-size:12px; color:#526a80; font-weight:700; }
+    .dept-row { display:grid; grid-template-columns:repeat(var(--cols),1fr); gap:7px; }
+    .department { height:62px; padding:8px 4px; min-width:0; }
+    .department strong { display:block; font-size:15px; letter-spacing:-.02em; white-space:nowrap; color:#17334c; }
+    .department span { display:block; margin-top:5px; font-size:12px; color:var(--cluster); font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+    .offline-grid { display:grid; grid-template-columns:532px 1fr; gap:11px; height:253px; }
+    .branch-grid { display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(2,1fr); gap:8px; }
+    .branch { padding:9px 10px; display:grid; grid-template-columns:33px 1fr; align-items:center; gap:8px; }
+    .branch-code { width:33px; height:33px; display:grid; place-items:center; background:#eaf3fc; color:var(--service); font-size:16px; font-weight:800; }
+    .branch strong { font-size:15px; line-height:1.3; color:#183750; }
+    .branch > span:not(.branch-code) > span { display:block; font-size:12px; color:#536c81; margin-top:4px; }
+    .offline-right { display:grid; grid-template-rows:92px 1fr; gap:9px; min-width:0; }
+    .touchpoints { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .touchpoint { padding:10px 11px; border-style:dashed; border-color:var(--service); background:#fbfdff; }
+    .touchpoint strong { font-size:14px; line-height:1.35; color:#183750; display:block; }
+    .touchpoint span { display:block; margin-top:7px; font-size:12px; color:#536b80; }
+    .bank { padding:0; border-color:var(--service); background:#edf5fd; }
+    .bank-top { height:35px; display:flex; align-items:center; justify-content:space-between; padding:0 12px; border-bottom:1px solid #a9c8e8; }
+    .bank-top strong { font-size:16px; color:#173b5d; }
+    .bank-top span { font-size:12px; color:#45647f; font-weight:700; }
+    .bank-numbers { height:57px; display:grid; grid-template-columns:1fr 1fr 1fr; }
+    .metric { display:flex; flex-direction:column; align-items:center; justify-content:center; border-right:1px solid #abc8e5; }
+    .metric:last-child { border-right:0; }
+    .metric b { color:var(--service); font-size:25px; line-height:1; }
+    .metric small { margin-top:5px; font-size:12px; color:#3f5c75; font-weight:650; }
+    .bank-cats { height:28px; display:flex; align-items:center; justify-content:center; gap:13px; background:#fff; font-size:12px; color:#3f5e78; }
+
+    .digital-grid { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:10px; height:253px; }
+    .channel { padding:10px 12px; border-top:4px solid var(--digital); }
+    .channel-head { display:flex; justify-content:space-between; align-items:center; }
+    .channel-head strong { font-size:17px; color:#17364f; }
+    .channel-head span { font-size:12px; color:var(--digital); font-weight:800; }
+    .chips { display:flex; flex-wrap:wrap; gap:5px; margin-top:10px; }
+    .chip { display:inline-flex; align-items:center; min-height:24px; background:#e2f3f5; color:#126773; padding:3px 7px; font-size:12px; line-height:1.3; font-weight:650; }
+    .channel-note { margin-top:7px; color:var(--risk); font-size:12px; font-weight:700; }
+
+    .external-grid { display:grid; grid-template-columns:repeat(6,1fr); grid-template-rows:1fr 1fr; gap:9px; height:253px; }
+    .external-card { grid-column:span 2; padding:9px 10px; border-top:4px solid var(--collab); }
+    .external-card.wide { grid-column:span 3; }
+    .external-head { display:flex; justify-content:space-between; gap:8px; align-items:flex-start; }
+    .external-head strong { font-size:16px; color:#293b62; }
+    .relation-tag { flex:0 0 auto; border:1px solid #bdb0df; color:#58418e; padding:2px 5px; font-size:12px; font-weight:750; }
+    .external-card[data-id="government_data"] .relation-tag,
+    .external-card[data-id="finance_ext"] .relation-tag { color:var(--risk); border-color:#e2b888; }
+    .external-items { margin-top:8px; font-size:12px; line-height:1.48; color:#5b5577; font-weight:600; }
+
+    .proposal { height:56px; margin:0 38px; border:1px solid #d4b1b3; background:#fff8f8; display:grid; grid-template-columns:148px 1fr; align-items:center; }
+    .proposal-label { height:100%; display:grid; place-items:center; background:var(--red); color:#fff; font-size:16px; font-weight:780; letter-spacing:.06em; }
+    .proposal-copy { padding:0 20px; font-size:17px; color:#3f4f5e; line-height:1.45; font-weight:620; }
+    .footer { height:61px; margin-top:9px; padding:0 38px; background:var(--navy-900); color:#dce8f1; display:grid; grid-template-columns:590px 1fr 360px; align-items:center; gap:24px; }
+    .legend { display:flex; align-items:center; gap:15px; font-size:12px; }
+    .legend strong { color:#fff; letter-spacing:.08em; font-size:12px; }
+    .legend-item { display:flex; align-items:center; gap:6px; white-space:nowrap; }
+    .line-sample { width:31px; height:0; border-top:2px solid #d7e5ef; }
+    .line-sample.dashed { border-top-style:dashed; }
+    .line-sample.blue { border-color:#66ced7; }
+    .footer-note { font-size:12px; line-height:1.45; color:#c6d5e1; border-left:1px solid rgba(255,255,255,.18); padding-left:20px; }
+    .source-stamp { text-align:right; font-size:12px; line-height:1.5; }
+    .source-stamp strong { color:#fff; font-size:14px; }
+    .source-stamp span { color:#a8c1d4; }
+    .metric b,.verified strong,.zone-count,.cluster-head span,.channel-head span,.source-stamp { font-variant-numeric:tabular-nums; }
+
+    .drawer-backdrop { position:absolute; inset:0; background:rgba(4,13,22,.48); z-index:20; opacity:0; pointer-events:none; transition:opacity 180ms ease; }
+    .drawer-backdrop.is-open { opacity:1; pointer-events:auto; }
+    .drawer { position:absolute; top:0; right:0; width:780px; height:1080px; z-index:21; background:#fff; transform:translateX(102%); transition:transform 220ms cubic-bezier(.2,.75,.25,1); box-shadow:-24px 0 60px rgba(3,15,27,.26); display:grid; grid-template-rows:auto 1fr; }
+    .drawer.is-open { transform:translateX(0); }
+    .drawer-top { min-height:170px; background:var(--navy-900); color:#fff; padding:31px 108px 28px 42px; position:relative; border-top:5px solid var(--red); }
+    .drawer-kicker { color:#a9cde5; font-size:16px; font-weight:750; letter-spacing:.14em; }
+    .drawer-top h2 { margin:11px 0 0; font-size:36px; line-height:1.24; text-wrap:balance; overflow-wrap:anywhere; }
+    .drawer-close { position:absolute; right:28px; top:28px; width:52px; height:52px; border:1px solid rgba(255,255,255,.46); background:transparent; color:#fff; cursor:pointer; font-size:32px; line-height:1; }
+    .drawer-close:hover { background:rgba(255,255,255,.1); }
+    .drawer-close:focus-visible { outline:3px solid rgba(255,255,255,.5); outline-offset:2px; }
+    .drawer-content { min-width:0; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; padding:34px 42px 54px; scrollbar-width:thin; scrollbar-color:#8ea4b6 transparent; }
+    .detail-section { min-width:0; margin-bottom:32px; }
+    .detail-section h3 { margin:0 0 14px; font-size:20px; line-height:1.35; letter-spacing:.06em; color:#506b83; padding-bottom:12px; border-bottom:1px solid var(--line); }
+    .detail-section p { margin:0; font-size:20px; line-height:1.72; color:#29465f; text-wrap:pretty; overflow-wrap:anywhere; }
+    .detail-meta { min-width:0; display:grid; grid-template-columns:138px minmax(0,1fr); border-top:1px solid var(--line); }
+    .detail-meta div { min-width:0; padding:13px 0; border-bottom:1px solid var(--line); font-size:18px; line-height:1.58; overflow-wrap:anywhere; }
+    .detail-meta .key { color:#6f8395; font-weight:700; }
+    .detail-meta .value { color:#28435b; font-weight:550; }
+    .status { display:inline-block; padding:6px 10px; background:#eef6f1; color:#27724d; border:1px solid #b9d8c8; font-size:16px; line-height:1.45; font-weight:750; }
+    .status.warning { background:#fff7eb; color:#a35a0b; border-color:#e9c48f; }
+    .boundary { margin-top:18px; padding:17px 19px; background:#fff7eb; border:1px solid #e7c08c; color:#7f470d; font-size:18px; line-height:1.7; font-weight:650; overflow-wrap:anywhere; }
+    .source-links { min-width:0; display:flex; flex-direction:column; gap:10px; }
+    .source-links a { display:block; color:#075f9f; font-size:18px; line-height:1.52; text-decoration:none; border-bottom:1px solid #cbddec; padding:10px 0; overflow-wrap:anywhere; }
+    .source-links a:hover { color:var(--red); }
+    .bank-list { min-width:0; display:grid; gap:10px; counter-reset:bank; }
+    .bank-row { counter-increment:bank; min-width:0; display:grid; grid-template-columns:36px minmax(0,1fr); gap:11px; padding:14px 15px; border:1px solid var(--line); background:#f8fafc; }
+    .bank-row::before { content:counter(bank,decimal-leading-zero); color:var(--service); font-size:16px; font-weight:800; padding-top:1px; }
+    .bank-row strong { display:block; font-size:17px; line-height:1.45; color:#173750; overflow-wrap:anywhere; }
+    .bank-row span { display:block; margin-top:6px; font-size:16px; line-height:1.58; color:#5b7388; overflow-wrap:anywhere; }
+    .drawer-chip-list { display:flex; flex-wrap:wrap; gap:9px; }
+    .drawer-chip { padding:8px 11px; background:#eef3f7; color:#2e4d67; font-size:16px; line-height:1.4; border:1px solid #d1dce5; }
+
+    .projection-compact .governance-strip { grid-template-columns:218px 1fr; }
+    .projection-compact .governance-note,
+    .projection-compact .zone-title span,
+    .projection-compact .center-card .eyebrow,
+    .projection-compact .center-card p,
+    .projection-compact .cluster-head span,
+    .projection-compact .department span,
+    .projection-compact .branch > span:not(.branch-code) > span,
+    .projection-compact .touchpoint span,
+    .projection-compact .bank-top span,
+    .projection-compact .bank-cats,
+    .projection-compact .channel .chips,
+    .projection-compact .channel-note,
+    .projection-compact .external-items { display:none; }
+    .projection-compact .department strong { font-size:17px; letter-spacing:-.025em; }
+    .projection-compact .branch strong { font-size:17px; font-weight:760; }
+    .projection-compact .touchpoint strong { font-size:17px; font-weight:760; }
+    .projection-compact .channel { display:flex; align-items:center; }
+    .projection-compact .channel-head { width:100%; }
+    .projection-compact .channel-head strong { font-size:19px; }
+    .projection-compact .channel-head span { font-size:15px; }
+    .projection-compact .external-card { display:flex; align-items:center; }
+    .projection-compact .external-head { width:100%; align-items:center; }
+    .projection-compact .external-head strong { font-size:18px; }
+    .projection-compact .relation-tag { font-size:15px; }
+    .projection-compact .metric b { font-size:28px; }
+    .projection-compact .metric small { font-size:15px; }
+    .projection-compact .center-card strong { font-size:29px; }
+    .projection-compact .center-card .nature { font-size:15px; }
+    .projection-compact .gov-party { font-size:18px; }
+    .projection-compact .drawer { width:820px; }
+    .projection-compact .drawer-top { min-height:184px; padding:34px 116px 30px 46px; }
+    .projection-compact .drawer-kicker { font-size:18px; }
+    .projection-compact .drawer-top h2 { margin-top:12px; font-size:40px; line-height:1.25; }
+    .projection-compact .drawer-close { right:30px; top:30px; width:56px; height:56px; font-size:34px; }
+    .projection-compact .drawer-content { padding:36px 46px 58px; }
+    .projection-compact .detail-section { margin-bottom:36px; }
+    .projection-compact .detail-section h3 { margin-bottom:15px; padding-bottom:13px; font-size:22px; }
+    .projection-compact .detail-section p { font-size:22px; line-height:1.72; }
+    .projection-compact .detail-meta { grid-template-columns:150px minmax(0,1fr); }
+    .projection-compact .detail-meta div { padding:14px 0; font-size:20px; line-height:1.6; }
+    .projection-compact .status { font-size:18px; }
+    .projection-compact .boundary { padding:18px 20px; font-size:20px; line-height:1.72; }
+    .projection-compact .source-links a { padding:11px 0; font-size:20px; line-height:1.55; }
+    .projection-compact .bank-row::before { font-size:18px; }
+    .projection-compact .bank-row strong { font-size:20px; }
+    .projection-compact .bank-row span { font-size:20px; }
+    .projection-compact .drawer-chip { font-size:18px; }
+
+    .projection-low .fact-line,
+    .projection-low .verified small,
+    .projection-low .governance-heading .en,
+    .projection-low .center-card .nature,
+    .projection-low .legend,
+    .projection-low .footer-note { display:none; }
+    .projection-low .masthead { grid-template-rows:62px 1fr; }
+    .projection-low .verified { align-self:start; }
+    .projection-low .footer { grid-template-columns:1fr; }
+    .projection-low .source-stamp { text-align:right; font-size:15px; }
+    .projection-low .source-stamp strong { font-size:17px; }
+    .projection-low .department strong { font-size:17px; }
+    .projection-low .branch strong,
+    .projection-low .touchpoint strong,
+    .projection-low .external-head strong { font-size:19px; }
+    .projection-low .channel-head strong { font-size:21px; }
+    .projection-low .zone-count { font-size:16px; }
+    .projection-low .drawer { width:1040px; }
+    .projection-low .drawer-top { min-height:212px; padding:42px 136px 36px 54px; }
+    .projection-low .drawer-kicker { font-size:23px; letter-spacing:.12em; }
+    .projection-low .drawer-top h2 { margin-top:14px; font-size:48px; line-height:1.22; }
+    .projection-low .drawer-close { right:36px; top:36px; width:64px; height:64px; font-size:40px; }
+    .projection-low .drawer-content { padding:42px 54px 68px; }
+    .projection-low .detail-section { margin-bottom:44px; }
+    .projection-low .detail-section h3 { margin-bottom:18px; padding-bottom:15px; font-size:28px; line-height:1.35; }
+    .projection-low .detail-section p { font-size:28px; line-height:1.66; }
+    .projection-low .detail-meta { grid-template-columns:190px minmax(0,1fr); }
+    .projection-low .detail-meta div { padding:17px 0; font-size:27px; line-height:1.58; }
+    .projection-low .status { padding:8px 13px; font-size:24px; }
+    .projection-low .boundary { margin-top:22px; padding:22px 24px; font-size:27px; line-height:1.68; }
+    .projection-low .source-links { gap:12px; }
+    .projection-low .source-links a { padding:13px 0; font-size:27px; line-height:1.55; }
+    .projection-low .bank-list { gap:14px; }
+    .projection-low .bank-row { grid-template-columns:48px minmax(0,1fr); gap:14px; padding:18px 19px; }
+    .projection-low .bank-row::before { font-size:24px; }
+    .projection-low .bank-row strong { font-size:27px; line-height:1.45; }
+    .projection-low .bank-row span { margin-top:8px; font-size:27px; line-height:1.58; }
+    .projection-low .drawer-chip-list { gap:12px; }
+    .projection-low .drawer-chip { padding:11px 14px; font-size:24px; }
+    .projection-compact .department[data-id="service"] strong { font-size:16px; letter-spacing:-.04em; }
+
+    /* V4 · 政务液态玻璃
+       设计原则：玻璃只承载导航与容器层，正文节点保持高不透明度；
+       “赣江冷光脊”是唯一环境光签名，不参与信息编码。 */
+    body.liquid-glass-v4 {
+      --navy-950:#06131f;
+      --navy-900:#0b2940;
+      --navy-800:#124b70;
+      --ink:#16364f;
+      --muted:#587286;
+      --paper:#071827;
+      --line:#c7d7e3;
+      --line-dark:#9db4c6;
+      --red:#ef3941;
+      --service:#1687e5;
+      --digital:#008e9d;
+      --collab:#6752ad;
+      --risk:#ad590d;
+      --shadow:0 22px 56px rgba(0,9,17,.30);
+      background:#030a11;
+    }
+    .liquid-glass-v4 #viewport { background:#030a11; }
+    .liquid-glass-v4 #stage {
+      isolation:isolate;
+      background:
+        radial-gradient(circle at 84% 8%,rgba(59,151,207,.20),transparent 32%),
+        radial-gradient(circle at 16% 86%,rgba(0,151,167,.13),transparent 35%),
+        linear-gradient(145deg,#050f1a 0%,#0a2639 50%,#061421 100%);
+      box-shadow:0 0 0 1px rgba(188,225,247,.16),0 34px 100px rgba(0,0,0,.50);
+    }
+    .liquid-glass-v4 #stage::before {
+      content:"";
+      position:absolute;
+      z-index:0;
+      left:-7%;
+      top:37%;
+      width:114%;
+      height:190px;
+      pointer-events:none;
+      transform:rotate(-4deg);
+      background:linear-gradient(90deg,transparent 1%,rgba(76,211,238,.05) 18%,rgba(123,225,247,.20) 48%,rgba(42,159,205,.07) 78%,transparent 99%);
+      filter:blur(32px);
+      opacity:.82;
+    }
+    .liquid-glass-v4 .page-shell { position:relative; z-index:1; }
+
+    .liquid-glass-v4 .masthead {
+      background:linear-gradient(112deg,rgba(4,15,25,.97),rgba(8,37,57,.90) 58%,rgba(7,25,40,.94));
+      border-bottom:1px solid rgba(173,220,246,.18);
+      box-shadow:inset 0 -1px 0 rgba(255,255,255,.035),0 18px 54px rgba(0,6,12,.20);
+    }
+    .liquid-glass-v4 .masthead::after {
+      border-color:rgba(140,215,246,.14);
+      box-shadow:0 0 0 78px rgba(84,180,222,.035),0 0 0 160px rgba(84,180,222,.025),0 0 90px rgba(53,183,227,.08);
+    }
+    .liquid-glass-v4 .brand img { filter:drop-shadow(0 5px 16px rgba(0,0,0,.22)); }
+    .liquid-glass-v4 .brand-rule { background:linear-gradient(180deg,transparent,rgba(205,236,252,.46),transparent); }
+    .liquid-glass-v4 .title-kicker { color:#bfe7fa; }
+    .liquid-glass-v4 h1 { color:#fff; text-shadow:0 2px 16px rgba(26,154,206,.12); }
+    .liquid-glass-v4 .verified small { color:#a9d2e7; }
+    .liquid-glass-v4 .verified strong { color:#f4fbff; }
+    .liquid-glass-v4 .fact-copy { color:#e4f1f8; }
+
+    .liquid-glass-v4 .governance-strip,
+    .liquid-glass-v4 .controls,
+    .liquid-glass-v4 .footer {
+      -webkit-backdrop-filter:blur(22px) saturate(135%);
+      backdrop-filter:blur(22px) saturate(135%);
+    }
+    .liquid-glass-v4 .governance-strip {
+      height:53px;
+      margin:6px 24px 0;
+      padding:0 22px;
+      border:1px solid rgba(178,219,242,.22);
+      border-top-color:rgba(229,246,255,.42);
+      border-radius:16px;
+      background:linear-gradient(112deg,rgba(218,238,249,.90),rgba(224,241,250,.78));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.52),0 14px 34px rgba(0,8,15,.20);
+    }
+    .liquid-glass-v4 .governance-heading .en { color:#587489; }
+    .liquid-glass-v4 .governance-heading strong { color:#0b2940; }
+    .liquid-glass-v4 .governance-node {
+      border:1px solid rgba(116,160,188,.42);
+      border-top-color:rgba(255,255,255,.86);
+      border-radius:13px;
+      background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(235,246,252,.82));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.90),0 8px 20px rgba(8,42,63,.11);
+      -webkit-backdrop-filter:blur(14px) saturate(120%);
+      backdrop-filter:blur(14px) saturate(120%);
+    }
+    .liquid-glass-v4 .governance-node:hover { border-color:#4c9fc8; box-shadow:inset 0 1px 0 #fff,0 12px 24px rgba(4,44,66,.18),0 0 0 1px rgba(61,173,219,.08); }
+    .liquid-glass-v4 .governance-note { color:#466277; }
+
+    .liquid-glass-v4 .controls {
+      height:54px;
+      margin:7px 24px 0;
+      padding:0 15px;
+      border:1px solid rgba(173,218,242,.18);
+      border-top-color:rgba(224,245,255,.34);
+      border-radius:16px;
+      background:linear-gradient(108deg,rgba(13,42,62,.89),rgba(9,31,48,.82));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 13px 30px rgba(0,8,15,.22);
+    }
+    .liquid-glass-v4 .control-label { color:#c7deeb; }
+    .liquid-glass-v4 .control-separator { background:rgba(200,230,247,.22); }
+    .liquid-glass-v4 .control-button {
+      min-height:44px;
+      border-color:rgba(183,220,241,.30);
+      border-top-color:rgba(238,250,255,.46);
+      border-radius:11px;
+      background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(179,219,240,.055));
+      color:#e2f1f8;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.09);
+    }
+    .liquid-glass-v4 .control-button:hover { border-color:rgba(132,218,248,.74); background:rgba(101,196,232,.15); color:#fff; }
+    .liquid-glass-v4 .control-button[aria-pressed="true"] {
+      border-color:rgba(232,249,255,.86);
+      background:linear-gradient(145deg,#f4fbff,#d7edf8);
+      color:#0b2e47;
+      box-shadow:0 7px 17px rgba(0,11,20,.24),inset 0 1px 0 #fff;
+    }
+    .liquid-glass-v4 .control-button:focus-visible { outline-color:rgba(103,218,255,.62); }
+    .liquid-glass-v4 #reset-button { border-color:rgba(255,115,120,.82); color:#ff979a; }
+    .liquid-glass-v4 #reset-button:hover { background:rgba(239,57,65,.16); color:#fff; }
+    .liquid-glass-v4 .filter-status { color:#c1d9e6; border-left-color:#6d91a7; }
+    .liquid-glass-v4 .filter-status.is-related { color:#ffd6a8; border-left-color:#ee9a3c; background:rgba(174,87,13,.17); }
+    .liquid-glass-v4 .projection-compact .control-label { font-size:16px; }
+    .liquid-glass-v4 .projection-compact .control-button { font-size:18px; }
+    .liquid-glass-v4 .projection-compact .filter-status { min-width:246px; font-size:16px; }
+    .liquid-glass-v4 .projection-low .control-label { font-size:21px; }
+    .liquid-glass-v4 .projection-low .control-button { font-size:21px; }
+    .liquid-glass-v4 .projection-low .filter-status { min-width:320px; font-size:21px; }
+
+    .liquid-glass-v4 .atlas { padding:11px 24px 0; }
+    .liquid-glass-v4 .zone {
+      overflow:hidden;
+      border:1px solid rgba(174,216,238,.20);
+      border-top-color:rgba(231,247,255,.36);
+      border-radius:18px;
+      background:linear-gradient(142deg,rgba(18,46,67,.93),rgba(8,28,44,.88));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 18px 38px rgba(0,8,15,.28);
+      -webkit-backdrop-filter:blur(19px) saturate(126%);
+      backdrop-filter:blur(19px) saturate(126%);
+    }
+    .liquid-glass-v4 .zone::before {
+      left:18px;
+      right:18px;
+      top:0;
+      height:2px;
+      border-radius:0 0 2px 2px;
+      background:linear-gradient(90deg,transparent,var(--zone-color) 18%,color-mix(in srgb,var(--zone-color) 72%,white) 50%,var(--zone-color) 82%,transparent);
+      box-shadow:0 0 18px color-mix(in srgb,var(--zone-color) 34%,transparent);
+    }
+    .liquid-glass-v4 .zone.management { box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 18px 38px rgba(15,91,139,.14),0 12px 30px rgba(0,8,15,.22); }
+    .liquid-glass-v4 .zone.digital { box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 18px 38px rgba(0,142,157,.13),0 12px 30px rgba(0,8,15,.22); }
+    .liquid-glass-v4 .zone.offline { box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 18px 38px rgba(22,135,229,.15),0 12px 30px rgba(0,8,15,.22); }
+    .liquid-glass-v4 .zone.external { box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 18px 38px rgba(103,82,173,.15),0 12px 30px rgba(0,8,15,.22); }
+    .liquid-glass-v4 .zone.is-view-focus { box-shadow:0 0 0 2px color-mix(in srgb,var(--zone-color) 66%,white),0 22px 52px color-mix(in srgb,var(--zone-color) 24%,rgba(0,0,0,.28)); }
+    .liquid-glass-v4 .zone-header { border-bottom-color:rgba(190,222,240,.16); background:linear-gradient(90deg,rgba(255,255,255,.035),transparent 70%); }
+    .liquid-glass-v4 .zone-mark {
+      width:38px;
+      height:38px;
+      margin-left:7px;
+      border-radius:11px;
+      background:linear-gradient(145deg,color-mix(in srgb,var(--zone-color) 86%,white),color-mix(in srgb,var(--zone-color) 82%,black));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 7px 16px color-mix(in srgb,var(--zone-color) 26%,transparent);
+    }
+    .liquid-glass-v4 .zone-title { padding-left:9px; }
+    .liquid-glass-v4 .zone-title strong { color:#f6fbff; }
+    .liquid-glass-v4 .zone-title span { color:#a8c4d5; }
+    .liquid-glass-v4 .zone-count { color:color-mix(in srgb,var(--zone-color) 44%,#e9f8ff); }
+    .liquid-glass-v4 .zone-body { background:linear-gradient(160deg,rgba(230,244,251,.055),rgba(255,255,255,.015)); }
+
+    .liquid-glass-v4 .node {
+      border-color:rgba(179,204,220,.66);
+      border-top-color:rgba(255,255,255,.96);
+      border-radius:12px;
+      background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(233,242,248,.95));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.96),0 7px 16px rgba(0,13,23,.14);
+    }
+    .liquid-glass-v4 .node:hover { border-color:color-mix(in srgb,var(--zone-color) 68%,white); box-shadow:inset 0 1px 0 #fff,0 10px 22px rgba(0,13,23,.21),0 0 0 1px color-mix(in srgb,var(--zone-color) 13%,transparent); }
+    .liquid-glass-v4 .node:focus-visible { outline-color:color-mix(in srgb,var(--zone-color) 62%,white); }
+    .liquid-glass-v4 .filterable.is-muted { opacity:.31; filter:grayscale(.45) saturate(.65); }
+    .liquid-glass-v4 .filterable.is-match { box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--zone-color) 68%,white),0 9px 22px color-mix(in srgb,var(--zone-color) 18%,rgba(0,0,0,.15)); }
+
+    .liquid-glass-v4 .center-card {
+      border:1px solid rgba(139,208,237,.23);
+      border-top-color:rgba(210,242,255,.40);
+      border-radius:14px;
+      background:linear-gradient(145deg,rgba(11,49,72,.98),rgba(7,35,53,.95));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 13px 28px rgba(0,7,13,.25);
+    }
+    .liquid-glass-v4 .center-card::after { background:radial-gradient(circle,rgba(40,191,222,.30),rgba(40,191,222,.03) 64%,transparent 65%); }
+    .liquid-glass-v4 .center-card .eyebrow { color:#9bd9f1; }
+    .liquid-glass-v4 .center-card p { color:#d3e7f2; }
+    .liquid-glass-v4 .cluster {
+      border-top-width:2px;
+      border-radius:11px;
+      background:linear-gradient(145deg,rgba(240,249,253,.10),rgba(225,241,249,.055));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.055);
+    }
+    .liquid-glass-v4 .cluster-head strong { color:#edf8fd; }
+    .liquid-glass-v4 .cluster-head span { color:#aec7d6; }
+
+    .liquid-glass-v4 .branch-code { border-radius:9px; background:#ddecf8; color:#1976d2; box-shadow:inset 0 1px 0 #fff; }
+    .liquid-glass-v4 .touchpoint { border-color:rgba(74,166,235,.72); background:linear-gradient(145deg,rgba(249,253,255,.98),rgba(229,242,251,.95)); }
+    .liquid-glass-v4 .bank {
+      overflow:hidden;
+      border-color:rgba(68,167,234,.72);
+      background:linear-gradient(135deg,rgba(221,241,255,.99),rgba(238,248,253,.95));
+      box-shadow:inset 0 1px 0 #fff,0 12px 28px rgba(21,123,195,.18),0 0 22px rgba(48,174,229,.06);
+    }
+    .liquid-glass-v4 .bank-top { border-bottom-color:rgba(52,136,197,.30); background:linear-gradient(90deg,rgba(255,255,255,.32),rgba(94,183,236,.07)); }
+    .liquid-glass-v4 .metric { border-right-color:rgba(52,136,197,.28); background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(80,174,232,.025)); }
+    .liquid-glass-v4 .metric b { color:#087bd2; text-shadow:0 5px 16px rgba(18,130,208,.16); }
+    .liquid-glass-v4 .bank-cats { background:rgba(255,255,255,.73); }
+
+    .liquid-glass-v4 .channel,
+    .liquid-glass-v4 .external-card { border-top-width:2px; }
+    .liquid-glass-v4 .chip { border:1px solid rgba(48,154,166,.16); border-radius:7px; background:linear-gradient(145deg,#e9f8f9,#d9f0f2); }
+    .liquid-glass-v4 .relation-tag { border-radius:7px; background:rgba(245,242,252,.94); }
+
+    .liquid-glass-v4 .proposal {
+      margin:0 24px;
+      overflow:hidden;
+      border-color:rgba(255,175,178,.38);
+      border-top-color:rgba(255,226,227,.70);
+      border-radius:14px;
+      background:linear-gradient(105deg,rgba(255,248,248,.98),rgba(246,249,251,.94));
+      box-shadow:inset 0 1px 0 #fff,0 11px 26px rgba(0,8,15,.19);
+    }
+    .liquid-glass-v4 .proposal-label { background:linear-gradient(145deg,#f24a51,#d9242c); box-shadow:inset 0 1px 0 rgba(255,255,255,.20),7px 0 22px rgba(219,36,44,.16); }
+    .liquid-glass-v4 .proposal-copy { color:#354b5d; }
+    .liquid-glass-v4 .footer {
+      margin:9px 24px 0;
+      padding:0 22px;
+      border:1px solid rgba(174,216,238,.16);
+      border-top-color:rgba(226,246,255,.30);
+      border-radius:16px 16px 0 0;
+      background:linear-gradient(112deg,rgba(10,37,56,.92),rgba(5,22,35,.88));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 -10px 32px rgba(0,8,15,.14);
+    }
+
+    .liquid-glass-v4 .drawer-backdrop {
+      background:rgba(1,9,15,.62);
+      -webkit-backdrop-filter:blur(7px) saturate(72%);
+      backdrop-filter:blur(7px) saturate(72%);
+    }
+    .liquid-glass-v4 .drawer {
+      overflow:hidden;
+      border-left:1px solid rgba(206,238,253,.28);
+      background:linear-gradient(150deg,rgba(10,39,59,.97),rgba(6,23,36,.95));
+      box-shadow:-32px 0 80px rgba(0,6,12,.48),inset 1px 0 0 rgba(255,255,255,.045);
+      -webkit-backdrop-filter:blur(25px) saturate(132%);
+      backdrop-filter:blur(25px) saturate(132%);
+    }
+    .liquid-glass-v4 .drawer-top {
+      border-top-color:var(--red);
+      background:
+        radial-gradient(circle at 82% 12%,rgba(47,171,218,.19),transparent 36%),
+        linear-gradient(120deg,rgba(9,43,65,.98),rgba(6,28,44,.97));
+      box-shadow:inset 0 -1px 0 rgba(193,230,248,.12);
+    }
+    .liquid-glass-v4 .drawer-kicker { color:#a9def3; }
+    .liquid-glass-v4 .drawer-close {
+      border-color:rgba(220,243,255,.48);
+      border-top-color:rgba(255,255,255,.78);
+      border-radius:16px;
+      background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(178,221,242,.05));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 9px 22px rgba(0,8,15,.22);
+    }
+    .liquid-glass-v4 .drawer-close:hover { background:rgba(155,221,246,.18); }
+    .liquid-glass-v4 .drawer-content {
+      margin:0 10px 10px;
+      border-radius:0 0 20px 20px;
+      background:rgba(249,252,254,.985);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.94),0 10px 26px rgba(0,8,15,.18);
+    }
+    .liquid-glass-v4 .detail-section h3 { color:#4b6a81; }
+    .liquid-glass-v4 .detail-section p { color:#25445d; }
+    .liquid-glass-v4 .detail-meta .key { color:#637d91; }
+    .liquid-glass-v4 .detail-meta .value { color:#23445e; }
+    .liquid-glass-v4 .status { border-radius:9px; }
+    .liquid-glass-v4 .boundary { border-radius:11px; }
+    .liquid-glass-v4 .bank-row { border-radius:11px; background:linear-gradient(145deg,#fbfdfe,#f0f6f9); box-shadow:inset 0 1px 0 #fff; }
+    .liquid-glass-v4 .drawer-chip { border-radius:9px; background:linear-gradient(145deg,#f1f6f9,#e7f0f5); }
+
+    /* 渲染能力不足时，自动退回高不透明度实色层。 */
+    @supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))) {
+      .liquid-glass-v4 .governance-strip { background:#e5f0f6; }
+      .liquid-glass-v4 .controls { background:#0d2d43; }
+      .liquid-glass-v4 .zone { background:#102f47; }
+      .liquid-glass-v4 .footer { background:#0a293f; }
+      .liquid-glass-v4 .drawer { background:#08263b; }
+      .liquid-glass-v4 .drawer-backdrop { background:rgba(1,8,14,.78); }
+    }
+
+    @media (prefers-contrast:more) {
+      .liquid-glass-v4 .governance-strip { background:#edf5f9; border-color:#83a3b8; }
+      .liquid-glass-v4 .controls { background:#09263a; border-color:#7fa5bb; }
+      .liquid-glass-v4 .zone { background:#0c2b42; border-color:#86a8bc; }
+      .liquid-glass-v4 .node { background:#fff; border-color:#829caf; }
+      .liquid-glass-v4 .zone-title span,.liquid-glass-v4 .cluster-head span { color:#d4e5ee; }
+      .liquid-glass-v4 .drawer-content { background:#fff; }
+    }
+    @media (prefers-reduced-transparency:reduce) {
+      .liquid-glass-v4 .governance-strip { background:#e7f1f6; }
+      .liquid-glass-v4 .controls { background:#0b2d44; }
+      .liquid-glass-v4 .zone { background:#102f47; }
+      .liquid-glass-v4 .footer { background:#0b2b42; }
+      .liquid-glass-v4 .drawer { background:#08263b; }
+      .liquid-glass-v4 .drawer-backdrop { background:rgba(1,8,14,.78); }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      .liquid-glass-v4 #stage::before { filter:blur(32px); }
+      *, *::before, *::after { transition-duration:0.01ms !important; }
+    }
+
+    /* V5 · 领导汇报精简版 + 科室五年年报数据
+       首屏只保留一个标题，删除治理带与建议带，释放空间给四域母图。
+       年报采用连续五年数据轨，不增加趋势箭头或绩效判断。 */
+    .liquid-glass-v5 .masthead {
+      height:120px;
+      padding:18px 38px;
+      grid-template-columns:438px 1px minmax(0,1fr);
+      grid-template-rows:1fr;
+      column-gap:34px;
+      align-items:center;
+    }
+    .liquid-glass-v5 .brand { grid-row:1; align-items:center; padding-top:0; }
+    .liquid-glass-v5 .brand-rule { grid-row:1; height:72px; }
+    .liquid-glass-v5 .title-wrap { display:flex; align-items:center; min-width:0; }
+    .liquid-glass-v5 h1 {
+      margin:0;
+      width:auto;
+      max-width:100%;
+      font-size:44px;
+      line-height:1.12;
+      letter-spacing:.015em;
+      white-space:nowrap;
+    }
+    .liquid-glass-v5 .controls { height:56px; margin-top:8px; }
+    .liquid-glass-v5 .atlas {
+      height:816px;
+      grid-template-rows:395px 395px;
+    }
+    .liquid-glass-v5 .zone-body,
+    .liquid-glass-v5 .management-grid,
+    .liquid-glass-v5 .offline-grid,
+    .liquid-glass-v5 .digital-grid,
+    .liquid-glass-v5 .external-grid { height:341px; }
+    .liquid-glass-v5 .department {
+      height:100%;
+      min-height:82px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      padding:10px 7px;
+    }
+    .liquid-glass-v5 .department strong { font-size:16px; }
+    .liquid-glass-v5 .offline-right { grid-template-rows:116px 1fr; }
+    .liquid-glass-v5 .bank {
+      height:100%;
+      display:grid;
+      grid-template-rows:44px 1fr 36px;
+    }
+    .liquid-glass-v5 .bank-top,
+    .liquid-glass-v5 .bank-numbers,
+    .liquid-glass-v5 .bank-cats { height:auto; }
+    .liquid-glass-v5 .metric b { font-size:29px; }
+    .liquid-glass-v5 .channel { display:flex; flex-direction:column; justify-content:center; }
+    .liquid-glass-v5 .external-card { display:flex; flex-direction:column; justify-content:center; }
+    .liquid-glass-v5 .footer { margin-top:9px; }
+    .liquid-glass-v5 .drawer { width:920px; }
+
+    .annual-scope {
+      position:relative;
+      margin-bottom:18px;
+      padding:15px 17px 15px 20px;
+      border:1px solid #b7d5e6;
+      border-left:4px solid #1687e5;
+      border-radius:11px;
+      background:linear-gradient(135deg,#eef7fc,#f8fbfd);
+      color:#274a63;
+      font-size:16px;
+      line-height:1.62;
+      font-weight:650;
+      overflow-wrap:anywhere;
+    }
+    .annual-scope strong { color:#0d5b8d; }
+    .annual-dataset-title {
+      margin:0 0 10px;
+      color:#183f5a;
+      font-size:17px;
+      line-height:1.4;
+      font-weight:780;
+    }
+    .annual-table-frame {
+      overflow:hidden;
+      border:1px solid #b9ccda;
+      border-radius:12px;
+      background:#fff;
+      box-shadow:0 10px 26px rgba(10,50,74,.08);
+    }
+    .annual-table {
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      table-layout:fixed;
+      font-variant-numeric:tabular-nums lining-nums;
+    }
+    .annual-table col.metric-col { width:29%; }
+    .annual-table col.year-col { width:14.2%; }
+    .annual-table th,
+    .annual-table td {
+      min-width:0;
+      border-right:1px solid #d7e2ea;
+      border-bottom:1px solid #d7e2ea;
+      padding:12px 7px;
+      vertical-align:middle;
+      text-align:center;
+    }
+    .annual-table tr:last-child td { border-bottom:0; }
+    .annual-table th:last-child,
+    .annual-table td:last-child { border-right:0; }
+    .annual-table thead th {
+      background:#e9f2f7;
+      color:#49667b;
+      font-size:15px;
+      line-height:1.25;
+      font-weight:780;
+    }
+    .annual-table thead th:first-child { text-align:left; padding-left:14px; }
+    .annual-table thead th.latest { background:#dceff9; color:#075f94; }
+    .annual-table tbody th {
+      padding-left:14px;
+      background:#f7fafc;
+      color:#294b63;
+      font-size:16px;
+      line-height:1.35;
+      font-weight:720;
+      text-align:left;
+      overflow-wrap:anywhere;
+    }
+    .annual-table tbody th small {
+      display:block;
+      margin-top:4px;
+      color:#71889a;
+      font-size:13px;
+      line-height:1.3;
+      font-weight:620;
+    }
+    .annual-table td {
+      color:#1e4058;
+      font-size:16px;
+      line-height:1.3;
+      font-weight:720;
+      white-space:nowrap;
+    }
+    .annual-table td.latest { background:#f0f8fc; color:#075f94; font-weight:800; }
+    .annual-table td.is-text {
+      white-space:normal;
+      overflow-wrap:anywhere;
+      word-break:break-word;
+      hyphens:none;
+    }
+    .annual-table td.is-long-number { white-space:nowrap; letter-spacing:-.025em; }
+    .annual-value-label,
+    .annual-value-number { display:block; white-space:nowrap; }
+    .annual-value-label { color:#557083; font-size:.84em; font-weight:680; }
+    .annual-value-number { margin-top:2px; }
+    .annual-facts {
+      display:grid;
+      gap:9px;
+      margin-top:14px;
+    }
+    .annual-fact {
+      display:grid;
+      grid-template-columns:70px minmax(0,1fr);
+      gap:13px;
+      align-items:start;
+      padding:12px 14px;
+      border:1px solid #cbdbe5;
+      border-radius:10px;
+      background:linear-gradient(145deg,#fbfdfe,#f2f7fa);
+    }
+    .annual-fact time {
+      color:#0876ba;
+      font-size:16px;
+      line-height:1.55;
+      font-weight:820;
+      font-variant-numeric:tabular-nums;
+    }
+    .annual-fact p {
+      margin:0;
+      color:#294b63;
+      font-size:16px;
+      line-height:1.58;
+      font-weight:570;
+    }
+    .annual-notes {
+      margin-top:14px;
+      padding:13px 15px;
+      border-radius:10px;
+      background:#fff8ed;
+      border:1px solid #e7c797;
+      color:#75450f;
+      font-size:15px;
+      line-height:1.62;
+    }
+    .annual-notes ul { margin:0; padding-left:1.25em; }
+    .annual-notes li + li { margin-top:5px; }
+    .annual-source-key {
+      margin:12px 0 0;
+      color:#647b8d;
+      font-size:14px;
+      line-height:1.55;
+    }
+    .annual-table thead a,
+    .annual-fact time a,
+    .annual-source-key a { color:inherit; text-decoration:none; }
+    .annual-table thead a:hover,
+    .annual-fact time a:hover,
+    .annual-source-key a:hover { color:var(--red); text-decoration:underline; text-underline-offset:3px; }
+    .annual-table thead a:focus-visible,
+    .annual-fact time a:focus-visible,
+    .annual-source-key a:focus-visible { outline:3px solid rgba(22,135,229,.30); outline-offset:3px; }
+
+    .liquid-glass-v5 .projection-compact .drawer { width:960px; }
+    .liquid-glass-v5 .projection-low .drawer { width:1200px; }
+    .liquid-glass-v5 .projection-compact .department strong { font-size:18px; }
+    .liquid-glass-v5 .projection-compact .department[data-id="service"] strong {
+      font-size:16.2px;
+      letter-spacing:-.09em;
+    }
+    .liquid-glass-v5 .projection-low .department strong { font-size:24px; }
+    .liquid-glass-v5 .projection-low .department[data-id="service"] strong {
+      font-size:22px;
+      line-height:1.12;
+      letter-spacing:-.02em;
+      white-space:normal;
+    }
+    .liquid-glass-v5 .projection-low .branch strong,
+    .liquid-glass-v5 .projection-low .touchpoint strong,
+    .liquid-glass-v5 .projection-low .external-head strong,
+    .liquid-glass-v5 .projection-low .channel-head strong { font-size:22px; }
+    .projection-compact .annual-scope { font-size:19px; }
+    .projection-compact .annual-dataset-title { font-size:20px; }
+    .projection-compact .annual-table col.metric-col { width:25%; }
+    .projection-compact .annual-table col.year-col { width:15%; }
+    .projection-compact .annual-table thead th { font-size:19px; }
+    .projection-compact .annual-table tbody th,
+    .projection-compact .annual-table td { font-size:19px; padding:14px 5px; }
+    .projection-compact .annual-table tbody th small { font-size:18px; }
+    .projection-compact .annual-fact time,
+    .projection-compact .annual-fact p { font-size:19px; }
+    .projection-compact .annual-notes,
+    .projection-compact .annual-source-key { font-size:19px; }
+    .projection-compact .annual-value-label { font-size:1em; }
+
+    .projection-low .annual-scope { font-size:26px; padding:20px 22px; }
+    .projection-low .annual-dataset-title { font-size:26px; margin-bottom:15px; }
+    .projection-low .annual-table col.metric-col { width:25%; }
+    .projection-low .annual-table col.year-col { width:15%; }
+    .projection-low .annual-table th,
+    .projection-low .annual-table td { padding:17px 6px; }
+    .projection-low .annual-table thead th { font-size:26px; }
+    .projection-low .annual-table tbody th,
+    .projection-low .annual-table td { font-size:26px; }
+    .projection-low .annual-table tbody th { padding-left:17px; }
+    .projection-low .annual-table tbody th small { font-size:24px; }
+    .projection-low .annual-facts { gap:13px; margin-top:18px; }
+    .projection-low .annual-fact { grid-template-columns:98px minmax(0,1fr); gap:17px; padding:17px 19px; }
+    .projection-low .annual-fact time,
+    .projection-low .annual-fact p { font-size:26px; }
+    .projection-low .annual-notes { margin-top:18px; padding:18px 20px; font-size:26px; }
+    .projection-low .annual-source-key { font-size:26px; }
+    .projection-low .annual-value-label { font-size:1em; }
+
+    @media (prefers-contrast:more) {
+      .annual-table-frame { border-color:#6f8ca0; }
+      .annual-table th,.annual-table td { border-color:#9fb4c2; }
+      .annual-scope { background:#f3f9fc; border-color:#6da7c8; }
+    }
+
+    /* V6 · 公开入口服务总线 + 五年年报专题
+       唯一新增的强视觉场景是“五年轨迹”，架构母图继续保持克制。 */
+    .liquid-glass-v6 .title-wrap { justify-content:space-between; gap:28px; }
+    .annual-entry {
+      flex:0 0 auto;
+      min-width:292px;
+      min-height:68px;
+      display:grid;
+      grid-template-columns:94px 1fr auto;
+      grid-template-rows:1fr 1fr;
+      align-items:center;
+      gap:0 14px;
+      padding:8px 14px 8px 10px;
+      border:1px solid rgba(156,221,246,.42);
+      border-top-color:rgba(236,250,255,.72);
+      border-radius:17px;
+      background:linear-gradient(145deg,rgba(29,89,120,.62),rgba(11,45,67,.72));
+      color:#fff;
+      cursor:pointer;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 12px 28px rgba(0,6,12,.26),0 0 24px rgba(36,173,216,.07);
+      transition:transform 190ms ease,border-color 190ms ease,background-color 190ms ease,box-shadow 190ms ease;
+    }
+    .annual-entry:hover { transform:translateY(-1px); border-color:rgba(117,222,254,.78); box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 16px 34px rgba(0,6,12,.32),0 0 28px rgba(36,173,216,.12); }
+    .annual-entry:active { transform:translateY(1px); }
+    .annual-entry:focus-visible { outline:3px solid rgba(116,220,255,.60); outline-offset:3px; }
+    .annual-entry-years {
+      grid-row:1 / 3;
+      align-self:stretch;
+      display:grid;
+      place-items:center;
+      border-right:1px solid rgba(211,239,252,.24);
+      color:#9ee7fb;
+      font-size:15px;
+      line-height:1;
+      font-weight:820;
+      letter-spacing:.04em;
+      font-variant-numeric:tabular-nums;
+    }
+    .annual-entry strong { align-self:end; font-size:18px; line-height:1.2; text-align:left; }
+    .annual-entry-action { align-self:start; color:#bcdceb; font-size:12px; font-weight:700; }
+
+    /* 数字服务域：总量焦点 + 四条公开入口轨道。 */
+    .liquid-glass-v6 .digital-grid {
+      grid-template-columns:174px minmax(0,1fr);
+      grid-template-rows:repeat(4,minmax(0,1fr));
+      gap:8px;
+    }
+    .digital-anchor {
+      grid-row:1 / -1;
+      position:relative;
+      overflow:hidden;
+      overflow:clip;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      padding:22px 18px 18px;
+      border:1px solid rgba(95,210,231,.34);
+      border-top-color:rgba(214,248,255,.58);
+      border-radius:14px;
+      background:
+        radial-gradient(circle at 36% 18%,rgba(50,206,226,.28),transparent 38%),
+        linear-gradient(155deg,rgba(8,69,91,.92),rgba(6,39,58,.96));
+      color:#eafaff;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 12px 26px rgba(0,10,18,.22);
+    }
+    .digital-anchor::after {
+      content:"";
+      position:absolute;
+      right:-54px;
+      bottom:-44px;
+      width:150px;
+      height:150px;
+      border:1px solid rgba(109,224,243,.22);
+      border-radius:50%;
+      box-shadow:0 0 0 28px rgba(62,202,226,.035),0 0 0 58px rgba(62,202,226,.025);
+    }
+    .digital-anchor .digital-label { color:#a9ddeb; font-size:12.5px; font-weight:760; letter-spacing:.12em; }
+    .digital-anchor .digital-total { display:block; margin-top:10px; color:#fff; font-size:60px; line-height:.92; font-weight:780; font-variant-numeric:tabular-nums; text-shadow:0 8px 26px rgba(24,190,218,.18); }
+    .digital-anchor strong { display:block; margin-top:10px; font-size:19px; line-height:1.3; }
+    .digital-anchor p { position:relative; z-index:1; margin:0; color:#b9d8e5; font-size:12.5px; line-height:1.48; font-weight:620; }
+    .digital-boundary-short { display:none; }
+    .liquid-glass-v6 .digital-grid .channel {
+      min-width:0;
+      display:grid;
+      grid-template-columns:156px minmax(0,1fr);
+      align-items:center;
+      gap:12px;
+      padding:8px 12px;
+      border-top-width:1px;
+      border-left:3px solid var(--digital);
+      border-radius:11px;
+      background:linear-gradient(102deg,rgba(250,253,255,.99),rgba(226,241,247,.96));
+    }
+    .liquid-glass-v6 .digital-grid .channel-head { display:flex; flex-direction:column; align-items:flex-start; gap:4px; }
+    .liquid-glass-v6 .digital-grid .channel-head strong { font-size:17px; }
+    .liquid-glass-v6 .digital-grid .channel-head span { font-size:13px; }
+    .liquid-glass-v6 .digital-grid .chips { display:flex; margin:0; gap:5px; align-content:center; }
+    .liquid-glass-v6 .digital-grid .chip {
+      min-height:27px;
+      padding:4px 8px;
+      border:1px solid rgba(36,151,167,.20);
+      border-radius:7px;
+      background:rgba(225,246,248,.88);
+      color:#126773;
+      font-size:14px;
+      line-height:1.2;
+      white-space:nowrap;
+    }
+    .liquid-glass-v6 .digital-grid .channel-note { display:none; }
+
+    /* 外部协同域：五条关系轨道，不模拟实时技术拓扑。 */
+    .liquid-glass-v6 .external-grid {
+      grid-template-columns:1fr;
+      grid-template-rows:repeat(5,minmax(0,1fr));
+      gap:7px;
+      position:relative;
+    }
+    .liquid-glass-v6 .external-grid::before {
+      content:"中心协同边界";
+      position:absolute;
+      z-index:2;
+      left:188px;
+      top:0;
+      bottom:0;
+      width:1px;
+      padding-top:6px;
+      border-left:1px solid rgba(119,97,190,.32);
+      color:#765fae;
+      font-size:13px;
+      font-weight:750;
+      letter-spacing:.08em;
+      writing-mode:vertical-rl;
+      pointer-events:none;
+    }
+    .liquid-glass-v6 .external-card,
+    .liquid-glass-v6 .external-card.wide {
+      grid-column:1;
+      min-width:0;
+      position:relative;
+      display:grid;
+      grid-template-columns:184px 218px minmax(0,1fr);
+      align-items:center;
+      gap:14px;
+      padding:7px 12px 7px 16px;
+      border-top-width:1px;
+      border-left:3px solid var(--collab);
+      border-radius:10px;
+      background:linear-gradient(100deg,rgba(250,252,255,.99),rgba(232,238,248,.96));
+    }
+    .liquid-glass-v6 .external-card::after {
+      content:"";
+      position:absolute;
+      left:186px;
+      top:50%;
+      width:11px;
+      border-top:1px solid rgba(103,82,173,.42);
+      pointer-events:none;
+    }
+    .liquid-glass-v6 .external-card[data-id="government_data"],
+    .liquid-glass-v6 .external-card[data-id="finance_ext"] { border-left-color:#c57a2d; }
+    .liquid-glass-v6 .external-head { display:contents; }
+    .liquid-glass-v6 .external-head strong { grid-column:1; font-size:17px; color:#293b62; }
+    .liquid-glass-v6 .relation-tag {
+      grid-column:2;
+      justify-self:start;
+      border-radius:7px;
+      padding:4px 7px;
+      font-size:12.5px;
+      line-height:1.2;
+      white-space:nowrap;
+      background:rgba(245,242,252,.94);
+    }
+    .liquid-glass-v6 .external-items {
+      grid-column:3;
+      margin:0;
+      color:#5a5575;
+      font-size:13.5px;
+      line-height:1.32;
+      font-weight:650;
+      overflow-wrap:anywhere;
+    }
+    .liquid-glass-v6 .external-items-compact { display:none !important; }
+
+    /* 公开入口抽屉：用目录行替代标签堆。 */
+    .access-summary {
+      margin-bottom:16px;
+      padding:14px 16px;
+      border-left:4px solid var(--digital);
+      border-radius:10px;
+      background:#eaf6f8;
+      color:#235064;
+      font-size:17px;
+      line-height:1.58;
+      font-weight:650;
+    }
+    .access-directory { display:grid; gap:10px; }
+    .access-entry {
+      min-width:0;
+      display:grid;
+      grid-template-columns:48px minmax(0,1fr) auto;
+      gap:12px;
+      align-items:start;
+      padding:15px 16px;
+      border:1px solid #c7dbe5;
+      border-radius:11px;
+      background:linear-gradient(145deg,#fbfdfe,#f0f7fa);
+      box-shadow:inset 0 1px 0 #fff;
+    }
+    .access-index {
+      width:42px;
+      height:42px;
+      display:grid;
+      place-items:center;
+      border-radius:10px;
+      background:#dff2f5;
+      color:#087b8a;
+      font-size:14px;
+      font-weight:820;
+      font-variant-numeric:tabular-nums;
+    }
+    .access-main { min-width:0; }
+    .access-main strong { display:block; color:#173d56; font-size:18px; line-height:1.35; }
+    .access-meta { display:flex; flex-wrap:wrap; gap:7px 12px; margin-top:7px; color:#5e788a; font-size:15px; line-height:1.45; }
+    .access-meta b { color:#2a536a; font-weight:760; }
+    .access-scope { margin-top:7px; color:#31576d; font-size:16px; line-height:1.5; }
+    .access-action {
+      min-height:44px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:0 12px;
+      border:1px solid #9dc7d6;
+      border-radius:9px;
+      color:#0874a6;
+      background:#eef8fb;
+      font-size:14px;
+      font-weight:760;
+      text-decoration:none;
+      white-space:nowrap;
+    }
+    .access-action.is-instruction { color:#5d7484; background:#f3f6f8; border-color:#c8d3db; }
+    .access-action:hover { color:var(--red); border-color:#e99da0; }
+
+    /* 五年年报专题：同一HTML内全屏场景切换。 */
+    .annual-scene {
+      position:absolute;
+      inset:1px;
+      z-index:32;
+      visibility:hidden;
+      opacity:0;
+      pointer-events:none;
+      transform:translateX(5%);
+      background:#06131f;
+      transition:opacity 220ms ease,transform 220ms cubic-bezier(.2,.75,.25,1),visibility 0s linear 0s;
+    }
+    .annual-scene.is-open { visibility:visible; opacity:1; pointer-events:auto; transform:translateX(0); transition-delay:0s; }
+    .annual-report-shell {
+      position:relative;
+      isolation:isolate;
+      visibility:hidden;
+      width:100%;
+      height:100%;
+      display:grid;
+      grid-template-rows:118px 64px minmax(0,1fr) 72px;
+      overflow:hidden;
+      background:
+        radial-gradient(circle at 82% 7%,rgba(44,160,205,.20),transparent 30%),
+        radial-gradient(circle at 10% 86%,rgba(0,142,157,.13),transparent 34%),
+        linear-gradient(145deg,#06131f 0%,#0a273a 52%,#071723 100%);
+      color:#eaf5fb;
+    }
+    .annual-scene.is-open .annual-report-shell { visibility:visible; }
+    .annual-report-shell::before {
+      content:"";
+      position:absolute;
+      z-index:-1;
+      left:-5%;
+      right:-5%;
+      top:47%;
+      height:160px;
+      transform:rotate(-3deg);
+      background:linear-gradient(90deg,transparent,rgba(76,211,238,.07) 20%,rgba(137,226,245,.19) 49%,rgba(42,159,205,.07) 78%,transparent);
+      filter:blur(30px);
+      pointer-events:none;
+    }
+    .annual-report-header {
+      min-width:0;
+      display:grid;
+      grid-template-columns:260px minmax(0,1fr) 230px;
+      align-items:center;
+      gap:28px;
+      padding:18px 30px;
+      border-top:5px solid var(--red);
+      border-bottom:1px solid rgba(186,226,245,.18);
+      background:linear-gradient(112deg,rgba(5,22,34,.93),rgba(10,44,65,.80));
+      box-shadow:0 14px 34px rgba(0,6,12,.22);
+    }
+    .annual-back {
+      min-height:52px;
+      justify-self:start;
+      padding:0 18px;
+      border:1px solid rgba(181,226,247,.42);
+      border-top-color:rgba(245,253,255,.75);
+      border-radius:13px;
+      background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(166,218,240,.05));
+      color:#eaf8ff;
+      cursor:pointer;
+      font-size:16px;
+      font-weight:760;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.10);
+    }
+    .annual-back:hover { border-color:#75d7f3; background:rgba(82,184,219,.16); }
+    .annual-back:focus-visible { outline:3px solid rgba(116,220,255,.60); outline-offset:3px; }
+    .annual-report-title { min-width:0; }
+    .annual-report-title > span { color:#9ddaf0; font-size:13px; font-weight:760; letter-spacing:.14em; }
+    .annual-report-title h2 { margin:4px 0 0; color:#fff; font-size:38px; line-height:1.08; letter-spacing:-.015em; }
+    .annual-report-title p { margin:5px 0 0; color:#bdd6e4; font-size:15px; line-height:1.35; }
+    .annual-report-status { justify-self:end; display:flex; align-items:center; gap:12px; padding-left:20px; border-left:1px solid rgba(191,229,247,.24); }
+    .annual-report-status strong { color:#9be7f7; font-size:46px; line-height:1; font-variant-numeric:tabular-nums; }
+    .annual-report-status span { color:#cae1eb; font-size:14px; line-height:1.4; font-weight:650; }
+    .annual-tabs {
+      min-width:0;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding:0 30px;
+      border-bottom:1px solid rgba(181,220,239,.16);
+      background:rgba(6,29,44,.82);
+      -webkit-backdrop-filter:blur(18px) saturate(125%);
+      backdrop-filter:blur(18px) saturate(125%);
+    }
+    .annual-tabs button {
+      min-height:44px;
+      padding:0 17px;
+      border:1px solid rgba(172,216,237,.26);
+      border-radius:10px;
+      background:rgba(255,255,255,.055);
+      color:#cce1eb;
+      cursor:pointer;
+      font-size:15px;
+      font-weight:720;
+    }
+    .annual-tabs button:hover { border-color:#65cde9; color:#fff; }
+    .annual-tabs button[aria-pressed="true"] { border-color:#d9f5ff; background:linear-gradient(145deg,#f3fbff,#d9eef7); color:#0b3149; box-shadow:0 7px 17px rgba(0,8,15,.24); }
+    .annual-tabs button:focus-visible { outline:3px solid rgba(104,215,250,.58); outline-offset:2px; }
+    .annual-tabs-note { margin-left:auto; color:#aac6d5; font-size:13px; font-weight:650; white-space:nowrap; }
+    .annual-content { min-width:0; min-height:0; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#6e9bb1 transparent; }
+    .report-view { min-height:100%; padding:20px 30px 18px; }
+    .report-scope-line {
+      display:flex;
+      align-items:center;
+      gap:14px;
+      min-height:52px;
+      margin-bottom:14px;
+      padding:8px 14px;
+      border:1px solid rgba(150,210,234,.24);
+      border-left:4px solid #49bad9;
+      border-radius:11px;
+      background:linear-gradient(105deg,rgba(229,245,252,.96),rgba(244,249,252,.91));
+      color:#24485f;
+      box-shadow:inset 0 1px 0 #fff,0 10px 24px rgba(0,8,15,.14);
+      font-size:15px;
+      line-height:1.45;
+      font-weight:650;
+    }
+    .report-scope-line strong { color:#0d6d99; white-space:nowrap; }
+    .overview-grid { min-width:0; min-height:0; display:grid; grid-template-columns:minmax(0,1.72fr) minmax(390px,.78fr); gap:16px; }
+    .report-panel {
+      min-width:0;
+      border:1px solid rgba(180,220,239,.23);
+      border-top-color:rgba(239,251,255,.48);
+      border-radius:16px;
+      background:linear-gradient(145deg,rgba(243,249,252,.98),rgba(224,238,246,.95));
+      color:#173c55;
+      box-shadow:inset 0 1px 0 #fff,0 16px 34px rgba(0,7,13,.22);
+    }
+    .panel-heading { min-height:60px; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 18px; border-bottom:1px solid #c7dae5; }
+    .panel-heading strong { color:#163b54; font-size:19px; }
+    .panel-heading span { color:#5d7688; font-size:13px; font-weight:650; }
+    .flow-panel { display:grid; grid-template-rows:60px minmax(0,1fr); min-height:680px; }
+    .flow-chart { min-width:0; min-height:0; padding:8px 12px 12px; }
+    .flow-chart svg { width:100%; height:100%; display:block; overflow:visible; }
+    .flow-grid-line { stroke:#c8d9e3; stroke-width:1; }
+    .flow-axis-label,.flow-year { fill:#617b8d; font-size:15px; font-family:inherit; font-weight:650; }
+    .flow-value { fill:#244b62; font-size:15px; font-family:inherit; font-weight:780; paint-order:stroke; stroke:#f5fafc; stroke-width:4px; stroke-linejoin:round; }
+    .flow-event-line { stroke:#e34c52; stroke-width:1.5; stroke-dasharray:6 5; }
+    .flow-event-label { fill:#a53b3f; font-size:12px; font-family:inherit; font-weight:760; }
+    .flow-legend { display:flex; gap:16px; align-items:center; }
+    .flow-legend span { display:flex; align-items:center; gap:6px; color:#456479; font-size:14px; white-space:nowrap; }
+    .flow-legend i { width:20px; height:3px; border-radius:2px; background:var(--series); }
+    .insight-stack { display:grid; grid-template-rows:auto repeat(3,1fr); gap:10px; min-height:680px; }
+    .insight-intro { padding:14px 16px; border-left:4px solid var(--red); border-radius:12px; background:rgba(244,250,252,.96); color:#254d63; font-size:16px; line-height:1.5; font-weight:720; box-shadow:0 11px 24px rgba(0,8,15,.16); }
+    .insight-row {
+      min-width:0;
+      display:grid;
+      grid-template-columns:112px minmax(0,1fr);
+      align-items:center;
+      gap:14px;
+      padding:12px 16px;
+      border:1px solid rgba(181,219,237,.25);
+      border-radius:13px;
+      background:linear-gradient(145deg,rgba(245,250,252,.98),rgba(227,240,247,.95));
+      color:#1d455d;
+      box-shadow:inset 0 1px 0 #fff,0 10px 22px rgba(0,8,15,.16);
+    }
+    .insight-number { color:#087e9c; font-size:30px; line-height:1; font-weight:810; font-variant-numeric:tabular-nums; letter-spacing:-.03em; }
+    .insight-number small { display:block; margin-top:7px; color:#6a8292; font-size:12px; line-height:1.25; letter-spacing:0; }
+    .insight-copy strong { display:block; color:#183f57; font-size:16px; line-height:1.35; }
+    .insight-copy p { margin:6px 0 0; color:#557284; font-size:14px; line-height:1.48; }
+    .insight-row.is-warm .insight-number { color:#b0590d; }
+
+    .structure-grid { display:grid; grid-template-columns:1fr 1.14fr; gap:16px; }
+    .trend-panel { min-height:670px; overflow:hidden; }
+    .trend-list { display:grid; }
+    .trend-row {
+      min-width:0;
+      display:grid;
+      grid-template-columns:210px minmax(0,1fr) 164px;
+      align-items:center;
+      gap:16px;
+      min-height:124px;
+      padding:14px 18px;
+      border-bottom:1px solid #cfdee7;
+    }
+    .trend-row:last-child { border-bottom:0; }
+    .trend-label strong { display:block; color:#173e57; font-size:18px; line-height:1.35; }
+    .trend-label span { display:block; margin-top:5px; color:#6b8292; font-size:13px; line-height:1.35; }
+    .spark { width:100%; height:74px; display:block; overflow:visible; }
+    .spark-base { stroke:#c4d6e0; stroke-width:1; }
+    .spark-line { fill:none; stroke:var(--spark,#138caf); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+    .spark-dot { fill:#fff; stroke:var(--spark,#138caf); stroke-width:2; }
+    .spark-end { fill:var(--spark,#138caf); }
+    .trend-value { text-align:right; color:#0d668c; font-size:26px; line-height:1; font-weight:810; font-variant-numeric:tabular-nums; }
+    .trend-value small { display:block; margin-top:7px; color:#6b8292; font-size:12px; line-height:1.3; font-weight:650; }
+    .trend-note { padding:12px 18px; border-top:1px solid #cfdee7; background:#f4f8fa; color:#5e7484; font-size:13px; line-height:1.5; }
+
+    .events-view { display:grid; grid-template-rows:auto auto 1fr; gap:14px; }
+    .narrative-strip { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+    .narrative-item { padding:13px 15px; border-left:3px solid #31a7c4; border-radius:9px; background:rgba(240,248,251,.96); color:#244b61; font-size:14px; line-height:1.52; font-weight:650; }
+    .event-rail {
+      position:relative;
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:12px;
+      min-height:570px;
+      padding-top:24px;
+    }
+    .event-rail::before { content:""; position:absolute; left:8%; right:8%; top:56px; border-top:2px solid rgba(117,206,232,.44); }
+    .event-card {
+      position:relative;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      padding:54px 16px 16px;
+      border:1px solid rgba(178,219,237,.26);
+      border-top-color:rgba(239,251,255,.56);
+      border-radius:15px;
+      background:linear-gradient(155deg,rgba(246,250,252,.98),rgba(226,239,246,.95));
+      color:#1d4259;
+      box-shadow:inset 0 1px 0 #fff,0 14px 28px rgba(0,8,15,.20);
+    }
+    .event-card::before { content:""; position:absolute; top:25px; left:50%; width:16px; height:16px; transform:translateX(-50%); border:4px solid #daf3f9; border-radius:50%; background:#1496b5; box-shadow:0 0 0 5px rgba(20,150,181,.12); }
+    .event-card::after { content:attr(data-year); position:absolute; z-index:0; right:8px; bottom:-15px; color:#0b7494; font-size:104px; line-height:1; font-weight:880; opacity:.045; pointer-events:none; }
+    .event-card > * { position:relative; z-index:1; }
+    .event-card.is-break { border-color:#e0a46e; background:linear-gradient(155deg,#fffaf2,#f4e8d8); }
+    .event-card.is-break::before { background:#d6642b; border-color:#fff0dd; box-shadow:0 0 0 5px rgba(214,100,43,.12); }
+    .event-year { display:block; text-align:center; color:#087a9b; font-size:28px; line-height:1; font-weight:820; font-variant-numeric:tabular-nums; }
+    .event-card.is-break .event-year { color:#a74c1f; }
+    .event-card h3 { margin:16px 0 10px; color:#193f57; font-size:18px; line-height:1.38; text-align:center; }
+    .event-tags { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; }
+    .event-tags span { padding:6px 8px; border:1px solid #c7dbe5; border-radius:7px; background:#edf6f8; color:#42677a; font-size:13px; line-height:1.3; font-weight:650; text-align:center; }
+    .event-boundary { margin-top:13px; padding:10px; border-radius:8px; background:#fff1df; color:#914915; font-size:13px; line-height:1.48; font-weight:700; }
+    .event-source { min-height:44px; display:inline-flex; align-items:center; justify-content:center; align-self:center; margin-top:auto; padding:0 13px; border:1px solid #b8d2df; border-radius:9px; background:rgba(247,252,254,.76); color:#176d90; font-size:14px; font-weight:760; text-decoration:none; }
+    .event-source:hover { border-color:#43aac8; color:#075c81; }
+    .event-source:focus-visible { outline:3px solid rgba(45,172,208,.35); outline-offset:2px; }
+    #stage:not(.projection-compact) .event-tags { flex:1; flex-direction:column; flex-wrap:nowrap; align-items:stretch; justify-content:center; gap:10px; padding:10px 8px; }
+    #stage:not(.projection-compact) .event-tags span { min-height:46px; display:grid; place-items:center; }
+
+    .annual-tabs-note.is-scrollable { color:#e2f5fb; }
+
+    .method-grid { display:grid; grid-template-columns:1.06fr .94fr; gap:16px; }
+    .method-panel { min-height:670px; padding:20px 22px; }
+    .method-panel h3 { margin:0 0 14px; color:#173d55; font-size:21px; }
+    .method-scope { padding:15px 17px; border-left:4px solid #168eb0; border-radius:10px; background:#eaf5f8; color:#244e63; font-size:16px; line-height:1.62; font-weight:650; }
+    .method-list { margin:16px 0 0; padding-left:1.35em; color:#31566c; font-size:15px; line-height:1.58; }
+    .method-list li + li { margin-top:8px; }
+    .source-ledger { display:grid; gap:9px; }
+    .source-ledger a { display:grid; grid-template-columns:76px 1fr auto; align-items:center; gap:12px; min-height:70px; padding:10px 13px; border:1px solid #c7d9e4; border-radius:10px; background:#f2f7fa; color:#28536a; text-decoration:none; }
+    .source-ledger a:hover { border-color:#61b7d2; color:#0877a0; }
+    .source-ledger strong { color:#0b7298; font-size:18px; font-variant-numeric:tabular-nums; }
+    .source-ledger span { font-size:14px; line-height:1.4; }
+    .source-ledger em { font-style:normal; font-size:16px; }
+    .annual-source-track { display:flex; align-items:center; gap:10px; padding:0 30px; border-top:1px solid rgba(183,224,243,.18); background:rgba(5,24,37,.90); }
+    .annual-source-track strong { margin-right:8px; color:#b6d5e4; font-size:13px; letter-spacing:.08em; }
+    .annual-source-track a { min-height:40px; display:inline-flex; align-items:center; padding:0 12px; border:1px solid rgba(166,213,235,.25); border-radius:9px; color:#cde6f1; font-size:13px; font-weight:700; text-decoration:none; }
+    .annual-source-track a:hover { border-color:#66d1ed; color:#fff; }
+    .annual-source-track .source-boundary { margin-left:auto; color:#9abac9; font-size:12px; white-space:nowrap; }
+    .annual-scene .flow-event-label,
+    .annual-scene .insight-number small,
+    .annual-scene .annual-source-track .source-boundary { font-size:13px; }
+
+    .projection-compact .annual-entry { min-width:326px; min-height:74px; }
+    .projection-compact .annual-entry-years { font-size:19px; }
+    .projection-compact .annual-entry strong { font-size:21px; }
+    .projection-compact .annual-entry-action { font-size:17px; }
+    .projection-low .annual-entry { min-width:390px; min-height:86px; }
+    .projection-low .annual-entry-years { font-size:26px; }
+    .projection-low .annual-entry strong { font-size:28px; }
+    .projection-low .annual-entry-action { font-size:24px; }
+
+    .projection-compact .digital-anchor .digital-label { font-size:17px; }
+    .projection-compact .digital-anchor .digital-total { font-size:68px; }
+    .projection-compact .digital-anchor strong { font-size:21px; }
+    .projection-compact .digital-anchor p { font-size:17px; }
+    .projection-compact .digital-grid { grid-template-columns:190px minmax(0,1fr); }
+    .projection-compact .digital-anchor { padding:16px 15px 13px; }
+    .projection-compact .digital-grid .channel-head strong { font-size:21px; }
+    .projection-compact .digital-grid .channel-head span { font-size:18px; }
+    .projection-compact .digital-grid .channel { padding:2px 12px; }
+    .projection-compact .digital-grid .channel-head { gap:0; }
+    .projection-compact .digital-grid .channel-head strong,
+    .projection-compact .digital-grid .channel-head span { line-height:1.05; }
+    .projection-compact .digital-grid .chips { display:flex; }
+    .projection-compact .digital-grid .chip { min-height:29px; padding:3px 6px; font-size:19px; }
+    .projection-compact .external-items { display:block; font-size:18px; }
+    .projection-compact .external-grid::before { font-size:18px; }
+    .projection-compact .external-head strong { font-size:20px; }
+    .projection-compact .relation-tag { font-size:18px; }
+
+    .projection-low .digital-grid { grid-template-columns:160px minmax(0,1fr); gap:7px; }
+    .projection-low .digital-anchor { padding:17px 14px; }
+    .projection-low .digital-anchor .digital-label { font-size:23px; }
+    .projection-low .digital-anchor .digital-total { font-size:76px; }
+    .projection-low .digital-anchor strong { font-size:27px; }
+    .projection-low .digital-anchor p { font-size:23px; line-height:1; }
+    .projection-low .digital-boundary-full { display:none; }
+    .projection-low .digital-boundary-short { display:inline; }
+    .projection-low .digital-grid .channel { grid-template-columns:152px minmax(0,1fr); gap:8px; padding:2px 9px; }
+    .projection-low .digital-grid .channel-head strong { font-size:28px; }
+    .projection-low .digital-grid .channel-head span { font-size:24px; }
+    .projection-low .digital-grid .channel-head { gap:0; }
+    .projection-low .digital-grid .channel-head strong,
+    .projection-low .digital-grid .channel-head span { line-height:1; }
+    .projection-low .digital-grid .chips { display:flex; gap:4px; }
+    .projection-low .digital-grid .chip { min-height:27px; padding:0 5px; font-size:26px; line-height:1; }
+    .projection-low .external-grid { gap:6px; }
+    .projection-low .external-grid::before { content:""; left:174px; padding-top:0; font-size:0; }
+    .projection-low .external-card,
+    .projection-low .external-card.wide { grid-template-columns:170px 244px minmax(0,1fr); gap:10px; padding:2px 10px 2px 14px; }
+    .projection-low .external-card::after { left:172px; }
+    .projection-low .external-head strong { font-size:27px; line-height:1.15; }
+    .liquid-glass-v6 .projection-low .external-head strong { font-size:27px; }
+    .projection-low .relation-tag { padding:3px 6px; font-size:24px; white-space:normal; }
+    .projection-low .external-items { display:block; font-size:24px; line-height:1.25; }
+
+    .projection-compact .access-summary { font-size:20px; }
+    .projection-compact .access-main strong { font-size:22px; }
+    .projection-compact .access-meta { font-size:19px; }
+    .projection-compact .access-scope { font-size:19px; }
+    .projection-compact .access-action { font-size:18px; }
+    .projection-low .access-summary { font-size:27px; }
+    .projection-low .access-entry { grid-template-columns:64px minmax(0,1fr); }
+    .projection-low .access-index { width:58px; height:58px; font-size:23px; }
+    .projection-low .access-main strong { font-size:29px; }
+    .projection-low .access-meta { font-size:25px; }
+    .projection-low .access-scope { font-size:26px; }
+    .projection-low .access-action { grid-column:2; justify-self:start; min-height:52px; font-size:24px; }
+
+    .projection-compact .annual-back { min-height:62px; font-size:20px; }
+    .projection-compact .annual-report-title > span { font-size:18px; }
+    .projection-compact .annual-report-title h2 { font-size:42px; }
+    .projection-compact .annual-report-title p { font-size:20px; }
+    .projection-compact .annual-report-status span { font-size:18px; }
+    .projection-compact .annual-tabs button { min-height:62px; font-size:20px; }
+    .projection-compact .annual-tabs-note { font-size:18px; }
+    .projection-compact .report-scope-line { font-size:19px; }
+    .projection-compact .panel-heading strong { font-size:23px; }
+    .projection-compact .panel-heading span,.projection-compact .flow-legend span { font-size:20px; }
+    .projection-compact .flow-axis-label,.projection-compact .flow-year,.projection-compact .flow-value { font-size:22px; }
+    .projection-compact .flow-event-label { font-size:21px; }
+    .projection-compact .insight-intro { font-size:20px; }
+    .projection-compact .insight-number { font-size:34px; }
+    .projection-compact .insight-number small { font-size:18px; }
+    .projection-compact .insight-copy strong { font-size:20px; }
+    .projection-compact .insight-copy p { font-size:18px; }
+    .projection-compact .trend-label strong { font-size:22px; }
+    .projection-compact .trend-label span,.projection-compact .trend-value small,.projection-compact .trend-note { font-size:18px; }
+    .projection-compact .trend-value { font-size:31px; }
+    .projection-compact .narrative-item,.projection-compact .event-tags span,.projection-compact .event-boundary { font-size:18px; }
+    .projection-compact .event-card h3 { font-size:22px; }
+    .projection-compact .event-source { min-height:62px; font-size:18px; }
+    .projection-compact .method-scope { font-size:20px; }
+    .projection-compact .method-list { font-size:19px; }
+    .projection-compact .source-ledger span { font-size:18px; }
+    .projection-compact .annual-source-track strong,.projection-compact .annual-source-track a,.projection-compact .annual-source-track .source-boundary { font-size:18px; }
+
+    .projection-compact .annual-report-shell { grid-template-rows:144px 72px minmax(0,1fr) 72px; }
+    .projection-low .annual-report-shell { grid-template-rows:184px 96px minmax(0,1fr) 88px; }
+    .projection-low .annual-report-header { grid-template-columns:300px minmax(0,1fr) 250px; }
+    .projection-low .annual-back { min-height:84px; font-size:28px; }
+    .projection-low .annual-report-title > span { font-size:24px; }
+    .projection-low .annual-report-title h2 { font-size:50px; }
+    .projection-low .annual-report-title p { font-size:27px; }
+    .projection-low .annual-report-status strong { font-size:58px; }
+    .projection-low .annual-report-status span { font-size:24px; }
+    .projection-low .annual-tabs button { min-height:84px; font-size:27px; }
+    .projection-low .annual-tabs-note { font-size:24px; }
+    .projection-low .report-view { padding:16px 26px; }
+    .projection-low .report-scope-line { font-size:26px; }
+    .projection-low .panel-heading strong { font-size:30px; }
+    .projection-low .panel-heading span,.projection-low .flow-legend span { font-size:27px; }
+    .projection-low .flow-axis-label,.projection-low .flow-year,.projection-low .flow-value { font-size:29px; }
+    .projection-low .flow-event-label { font-size:28px; }
+    .projection-low .insight-intro { font-size:27px; }
+    .projection-low .insight-row { grid-template-columns:140px minmax(0,1fr); }
+    .projection-low .insight-number { font-size:42px; }
+    .projection-low .insight-number small { font-size:24px; }
+    .projection-low .insight-copy strong { font-size:27px; }
+    .projection-low .insight-copy p { font-size:24px; }
+    .projection-low .trend-row { grid-template-columns:224px minmax(0,1fr) 184px; }
+    .projection-low .trend-label strong { font-size:29px; }
+    .projection-low .trend-label span,.projection-low .trend-value small,.projection-low .trend-note { font-size:24px; }
+    .projection-low .trend-value { font-size:39px; }
+    .projection-low .narrative-item,.projection-low .event-tags span,.projection-low .event-boundary { font-size:24px; }
+    .projection-low .event-card h3 { font-size:29px; }
+    .projection-low .event-source { min-height:84px; font-size:24px; }
+    .projection-low .method-panel h3 { font-size:31px; }
+    .projection-low .method-scope { font-size:27px; }
+    .projection-low .method-list { font-size:26px; }
+    .projection-low .source-ledger strong { font-size:29px; }
+    .projection-low .source-ledger span { font-size:25px; }
+    .projection-low .annual-source-track strong,.projection-low .annual-source-track a,.projection-low .annual-source-track .source-boundary { font-size:24px; }
+    .projection-low .flow-panel,
+    .projection-low .insight-stack { min-height:584px; }
+    .projection-low .event-rail { min-height:570px; }
+    .projection-low .external-items-full { display:none !important; }
+    .projection-low .external-items-compact { display:block !important; line-height:1.1; }
+
+    @supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))) {
+      .annual-tabs { background:#082a40; }
+      .annual-report-shell { background:#082238; }
+    }
+    @media (prefers-reduced-transparency:reduce) {
+      .annual-tabs { background:#082a40; }
+      .annual-report-shell { background:#082238; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .annual-scene,
+      .annual-scene * { transition:none !important; }
+    }
+
+    /* V6确认优化：等高填充、横向协同边界、统一语义字号、结构分析。 */
+    #stage {
+      --type-domain:22px;
+      --type-section:15px;
+      --type-node:15px;
+      --type-meta:12.5px;
+      --type-entry:13.5px;
+      --type-metric:27px;
+      --type-analysis:14px;
+    }
+    #stage.projection-compact {
+      --type-domain:23px;
+      --type-section:20px;
+      --type-node:20px;
+      --type-meta:18px;
+      --type-entry:18px;
+      --type-metric:30px;
+      --type-analysis:20px;
+    }
+    #stage.projection-low {
+      --type-domain:30px;
+      --type-section:26px;
+      --type-node:26px;
+      --type-meta:24px;
+      --type-entry:25px;
+      --type-metric:37px;
+      --type-analysis:27px;
+    }
+
+    .liquid-glass-v6 .zone-title strong { font-size:var(--type-domain); line-height:1.12; }
+    .liquid-glass-v6 .zone-title span,
+    .liquid-glass-v6 .zone-count,
+    .liquid-glass-v6 .cluster-head span,
+    .liquid-glass-v6 .department span,
+    .liquid-glass-v6 .branch > span:not(.branch-code) > span,
+    .liquid-glass-v6 .touchpoint span,
+    .liquid-glass-v6 .bank-top span,
+    .liquid-glass-v6 .metric small,
+    .liquid-glass-v6 .bank-cats,
+    .liquid-glass-v6 .channel-head span,
+    .liquid-glass-v6 .relation-tag,
+    .liquid-glass-v6 .external-items { font-size:var(--type-meta); }
+    .liquid-glass-v6 .cluster-head strong { font-size:var(--type-section); line-height:1.15; }
+    #stage .department strong,
+    #stage .branch strong,
+    #stage .touchpoint strong,
+    #stage .bank-top strong,
+    #stage .channel-head strong,
+    #stage .external-head strong {
+      font-size:var(--type-node);
+      line-height:1.16;
+      letter-spacing:-.02em;
+      font-weight:760;
+    }
+    #stage .department[data-id="service"] strong {
+      font-size:var(--type-node);
+      line-height:1.16;
+      letter-spacing:-.02em;
+      white-space:normal;
+    }
+    .liquid-glass-v6 .digital-grid .chip { font-size:var(--type-entry); }
+    .liquid-glass-v6 .metric b { font-size:var(--type-metric); }
+
+    .liquid-glass-v6 #center-card,
+    .liquid-glass-v6 #bank-box {
+      min-width:0;
+      min-height:0;
+      width:100%;
+      height:100%;
+      display:grid;
+    }
+    .liquid-glass-v6 #center-card > .center-card,
+    .liquid-glass-v6 #bank-box > .bank {
+      width:100%;
+      max-width:none;
+      height:100%;
+      min-height:0;
+      align-self:stretch;
+      justify-self:stretch;
+    }
+    .liquid-glass-v6 .center-card {
+      display:grid;
+      grid-template-rows:auto auto auto minmax(0,1fr) auto;
+      align-content:stretch;
+      gap:0;
+      padding:18px 17px 15px;
+    }
+    .liquid-glass-v6 .center-card::after {
+      right:0;
+      bottom:0;
+      width:150px;
+      height:150px;
+    }
+    .liquid-glass-v6 .center-card strong { margin-top:12px; font-size:26px; }
+    .liquid-glass-v6 .center-card p { display:none; }
+    .center-kpis {
+      position:relative;
+      z-index:1;
+      align-self:center;
+      display:grid;
+      grid-template-columns:1fr;
+      gap:8px;
+      margin:12px 0 10px;
+    }
+    .center-kpi {
+      min-width:0;
+      min-height:54px;
+      display:flex;
+      flex-direction:row;
+      align-items:center;
+      justify-content:flex-start;
+      gap:10px;
+      padding:7px 8px;
+      border:1px solid rgba(169,222,242,.18);
+      border-top-color:rgba(232,250,255,.36);
+      border-radius:9px;
+      background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(96,193,222,.055));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    .center-kpi b {
+      color:#a9efff;
+      font-size:21px;
+      line-height:1;
+      font-weight:820;
+      font-variant-numeric:tabular-nums;
+    }
+    .center-kpi small { margin-top:0; color:#c7e2ee; font-size:12px; line-height:1.2; font-weight:680; white-space:nowrap; }
+
+    .liquid-glass-v6 .bank { grid-template-rows:44px minmax(0,1fr) 36px; }
+    .liquid-glass-v6 .bank-numbers { height:auto; min-height:0; }
+
+    .liquid-glass-v6 .external-grid::before {
+      content:"";
+      left:198px;
+      padding-top:0;
+      color:transparent;
+      font-size:0;
+      writing-mode:horizontal-tb;
+    }
+    .liquid-glass-v6 .external-card::after { left:196px; }
+    .liquid-glass-v6 .external .zone-subtitle-compact { display:none; }
+
+    .structure-grid { align-items:stretch; }
+    .trend-panel { min-height:0; overflow:hidden; display:grid; grid-template-rows:auto auto minmax(0,1fr) auto; }
+    .panel-analysis {
+      min-height:72px;
+      display:grid;
+      grid-template-columns:auto minmax(0,1fr);
+      align-items:center;
+      gap:12px;
+      padding:10px 18px;
+      border-bottom:1px solid #cfdee7;
+      border-left:4px solid #27a5c3;
+      background:linear-gradient(100deg,#edf7fa,#f7fafc);
+      color:#365b70;
+      font-size:var(--type-analysis);
+      line-height:1.45;
+      font-weight:660;
+    }
+    .panel-analysis.is-structure { border-left-color:#7562b4; }
+    .analysis-badge,
+    .trend-analysis-tag {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:28px;
+      padding:3px 8px;
+      border:1px solid #9bcbd8;
+      border-radius:7px;
+      background:#e1f3f6;
+      color:#0d7187;
+      font-size:13px;
+      line-height:1.2;
+      font-weight:790;
+      white-space:nowrap;
+    }
+    .analysis-badge.is-inference,
+    .trend-analysis-tag.is-inference { border-color:#dab17d; background:#fff4e5; color:#9a570f; }
+    .trend-list { display:grid; grid-template-rows:repeat(var(--trend-count,1),minmax(108px,1fr)); }
+    .trend-row {
+      grid-template-columns:184px minmax(220px,1fr) 242px;
+      grid-template-rows:auto auto;
+      column-gap:14px;
+      row-gap:6px;
+      min-height:108px;
+      padding:10px 16px;
+    }
+    .trend-label { grid-column:1; grid-row:1 / span 2; align-self:center; }
+    .trend-visual { grid-column:2; grid-row:1 / span 2; min-width:0; align-self:center; }
+    .spark { height:54px; }
+    .trend-analysis {
+      min-width:0;
+      display:flex;
+      align-items:flex-start;
+      gap:7px;
+      margin-top:2px;
+      color:#4e6a7c;
+      font-size:var(--type-analysis);
+      line-height:1.35;
+      font-weight:650;
+    }
+    .trend-analysis span:last-child { min-width:0; }
+    .trend-value {
+      grid-column:3;
+      grid-row:1 / span 2;
+      align-self:center;
+      text-align:left;
+      color:#173f57;
+      font-size:inherit;
+    }
+    .trend-range {
+      display:grid;
+      grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+      align-items:center;
+      gap:7px;
+    }
+    .trend-start,
+    .trend-end { min-width:0; }
+    .trend-start small,
+    .trend-end small {
+      display:block;
+      margin:0 0 4px;
+      color:#6b8292;
+      font-size:13px;
+      line-height:1;
+      font-weight:700;
+    }
+    .trend-start b,
+    .trend-end b {
+      display:block;
+      color:#0d668c;
+      font-size:21px;
+      line-height:1.05;
+      font-weight:820;
+      font-variant-numeric:tabular-nums;
+      white-space:nowrap;
+    }
+    .trend-range i { color:#77a0b4; font-size:18px; font-style:normal; }
+    .trend-change {
+      display:block;
+      margin-top:8px;
+      padding-top:7px;
+      border-top:1px solid #c9dce6;
+      color:#4a6678;
+      font-size:13px;
+      line-height:1.25;
+      font-weight:760;
+      white-space:normal;
+    }
+    .trend-change b { color:#0a7895; font-size:17px; font-variant-numeric:tabular-nums; }
+    .trend-unit { color:#718796; font-size:12px; font-weight:650; }
+    .trend-note { font-size:var(--type-analysis); }
+
+    #stage.projection-compact .center-card strong { font-size:27px; }
+    #stage.projection-compact .center-kpi b { font-size:28px; }
+    #stage.projection-compact .bank { grid-template-rows:44px minmax(0,1fr); }
+    #stage.projection-compact .center-kpi small,
+    #stage.projection-compact .analysis-badge,
+    #stage.projection-compact .trend-analysis-tag,
+    #stage.projection-compact .trend-analysis,
+    #stage.projection-compact .trend-start small,
+    #stage.projection-compact .trend-end small,
+    #stage.projection-compact .trend-change,
+    #stage.projection-compact .trend-unit { font-size:18px; }
+    #stage.projection-compact .trend-start b,
+    #stage.projection-compact .trend-end b { font-size:26px; }
+    #stage.projection-compact .trend-change b { font-size:22px; }
+    #stage.projection-compact .panel-analysis { min-height:86px; }
+    #stage.projection-compact .trend-row { min-height:138px; grid-template-columns:205px minmax(220px,1fr) 270px; }
+    #stage.projection-compact .trend-analysis { line-height:1.3; }
+    #stage.projection-compact .external .zone-title .zone-subtitle-full { display:none; }
+    #stage.projection-compact .external .zone-title .zone-subtitle-compact { display:inline; font-size:var(--type-meta); }
+
+    #stage.projection-low .center-card { padding:18px 14px 14px; }
+    #stage.projection-low .management-grid { grid-template-columns:230px minmax(0,1fr); }
+    #stage.projection-low .bank { grid-template-rows:44px minmax(0,1fr); }
+    #stage.projection-low .external-grid::before { left:174px; }
+    #stage.projection-low .external-card::after { left:172px; }
+    #stage.projection-low .center-card strong { font-size:34px; line-height:1.12; }
+    #stage.projection-low .center-kpis { gap:7px; margin:7px 0 0; }
+    #stage.projection-low .center-kpi { min-height:62px; padding:5px 6px; }
+    #stage.projection-low .center-kpi b { font-size:35px; }
+    #stage.projection-low .center-kpi small { font-size:24px; line-height:1.05; }
+    #stage.projection-low .panel-analysis { min-height:104px; font-size:27px; }
+    #stage.projection-low .analysis-badge,
+    #stage.projection-low .trend-analysis-tag,
+    #stage.projection-low .trend-analysis,
+    #stage.projection-low .trend-start small,
+    #stage.projection-low .trend-end small,
+    #stage.projection-low .trend-change,
+    #stage.projection-low .trend-unit { font-size:24px; }
+    #stage.projection-low .trend-start b,
+    #stage.projection-low .trend-end b { font-size:35px; }
+    #stage.projection-low .trend-change b { font-size:29px; }
+    #stage.projection-low .trend-row { min-height:176px; grid-template-columns:210px minmax(220px,1fr) 332px; }
+    #stage.projection-low .trend-analysis { line-height:1.3; }
+
+    /* 五个同级模块：上排L/M/D，下排B/X。 */
+    .liquid-glass-v6 #stage::before {
+      left:1%;
+      width:98%;
+    }
+    .liquid-glass-v6 .atlas {
+      grid-template-columns:repeat(12,minmax(0,1fr));
+      grid-template-rows:395px 395px;
+    }
+    .liquid-glass-v6 .leadership-zone { --zone-color:#b33a47; grid-column:span 2; }
+    .liquid-glass-v6 .leadership-zone .zone-title span { display:none; }
+    .liquid-glass-v6 .leadership-zone .zone-title {
+      height:51px;
+      align-items:center;
+      overflow:hidden;
+    }
+    .liquid-glass-v6 .leadership-zone .zone-title strong {
+      display:block;
+      padding-bottom:2px;
+      font-size:21px;
+      line-height:1.25;
+      white-space:nowrap;
+    }
+    .liquid-glass-v6 .management { grid-column:span 5; }
+    .liquid-glass-v6 .digital { grid-column:span 5; }
+    .liquid-glass-v6 .business { grid-column:span 6; }
+    .liquid-glass-v6 .external { grid-column:span 6; }
+    .liquid-glass-v6 .leadership-grid { height:341px; }
+    .liquid-glass-v6 .management-grid {
+      grid-template-columns:168px minmax(0,1fr);
+      gap:10px;
+    }
+    .liquid-glass-v6 #leadership-layer {
+      min-width:0;
+      min-height:0;
+      width:100%;
+      height:341px;
+      display:grid;
+    }
+    .liquid-glass-v6 #center-card {
+      min-width:0;
+      min-height:0;
+      width:100%;
+      height:100%;
+      display:grid;
+    }
+    .liquid-glass-v6 .leadership-shell {
+      width:100%;
+      height:100%;
+      min-width:0;
+      min-height:0;
+      padding:10px;
+      display:grid;
+      grid-template-rows:minmax(0,1fr) auto;
+      gap:7px;
+      overflow:hidden;
+      color:#f1f9fd;
+      border:1px solid rgba(131,208,236,.34);
+      border-top:2px solid rgba(227,43,47,.84);
+      border-radius:14px;
+      background:linear-gradient(150deg,rgba(12,55,80,.99),rgba(6,35,54,.97));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 13px 28px rgba(0,7,13,.24);
+      font-weight:400;
+    }
+    .liquid-glass-v6 .leadership-head {
+      min-width:0;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:7px;
+      padding-bottom:7px;
+      border-bottom:1px solid rgba(172,220,239,.19);
+    }
+    .liquid-glass-v6 .leadership-head strong {
+      min-width:0;
+      color:#fff;
+      font-size:16px;
+      line-height:1.18;
+      font-weight:700;
+      white-space:nowrap;
+    }
+    .liquid-glass-v6 .leadership-head em {
+      flex:0 0 auto;
+      color:#9fe4f5;
+      font-size:12.5px;
+      line-height:1.2;
+      font-style:normal;
+      font-weight:600;
+      white-space:nowrap;
+    }
+    .liquid-glass-v6 .leadership-count-short { display:none; }
+    .liquid-glass-v6 .leadership-roles {
+      min-width:0;
+      min-height:0;
+      display:grid;
+      grid-template-rows:repeat(3,minmax(0,1fr));
+      gap:6px;
+    }
+    .liquid-glass-v6 .leadership-role {
+      min-width:0;
+      min-height:0;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      padding:6px 7px;
+      border:1px solid rgba(163,216,235,.18);
+      border-radius:9px;
+      background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(96,193,222,.035));
+    }
+    .liquid-glass-v6 .role-line {
+      min-width:0;
+      display:grid;
+      grid-template-columns:minmax(0,1fr) auto;
+      align-items:start;
+      gap:5px;
+    }
+    .liquid-glass-v6 .role-line b {
+      min-width:0;
+      color:#fff;
+      font-size:12.5px;
+      line-height:1.24;
+      font-weight:700;
+      overflow-wrap:anywhere;
+      padding-bottom:2px;
+    }
+    .liquid-glass-v6 .role-line i {
+      color:#a9efff;
+      font-size:12.5px;
+      line-height:1.24;
+      font-style:normal;
+      font-weight:600;
+      white-space:nowrap;
+      font-variant-numeric:tabular-nums;
+      padding-bottom:2px;
+    }
+    .liquid-glass-v6 .role-title-short,
+    .liquid-glass-v6 .role-responsibility-short,
+    .liquid-glass-v6 .role-responsibility-low { display:none; }
+    .liquid-glass-v6 .role-responsibility {
+      min-width:0;
+      margin-top:4px;
+      color:#c7e1ec;
+      font-size:12.5px;
+      line-height:1.24;
+      font-weight:400;
+      overflow-wrap:anywhere;
+      padding-bottom:2px;
+    }
+    .liquid-glass-v6 .leadership-foot {
+      min-width:0;
+      width:100%;
+      color:#9fc3d4;
+      font-size:11.5px;
+      line-height:1.18;
+      font-weight:600;
+      text-align:center;
+      white-space:normal;
+    }
+    .liquid-glass-v6 .management .clusters {
+      min-width:0;
+      min-height:0;
+      display:grid;
+      grid-template-columns:1fr;
+      grid-template-rows:repeat(4,minmax(0,1fr));
+      gap:7px;
+    }
+    .liquid-glass-v6 .management .cluster {
+      min-width:0;
+      min-height:0;
+      display:grid;
+      grid-template-columns:88px minmax(0,1fr);
+      grid-template-rows:1fr;
+      align-items:stretch;
+      padding:5px 6px;
+    }
+    .liquid-glass-v6 .management .cluster-head {
+      min-width:0;
+      margin:0;
+      padding:0 7px 0 2px;
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+      justify-content:center;
+      gap:4px;
+      border-right:1px solid rgba(180,213,228,.16);
+    }
+    .liquid-glass-v6 .management .dept-row {
+      min-width:0;
+      min-height:0;
+      align-self:stretch;
+      padding-left:6px;
+      gap:6px;
+    }
+    .liquid-glass-v6 .management .department {
+      width:100%;
+      height:100% !important;
+      min-width:0;
+      min-height:0 !important;
+      padding:5px 7px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+    .liquid-glass-v6 .management .department span { margin-top:3px; }
+    .liquid-glass-v6 .management .center-card {
+      padding:14px 12px 12px;
+      grid-template-rows:auto auto minmax(0,1fr) auto;
+    }
+    .liquid-glass-v6 .management .center-card strong {
+      margin-top:10px;
+      font-size:21px;
+      line-height:1.22;
+    }
+    .liquid-glass-v6 .management .center-kpis {
+      gap:7px;
+      margin:9px 0 8px;
+    }
+    .liquid-glass-v6 .management .center-kpi {
+      min-height:49px;
+      gap:7px;
+      padding:6px;
+    }
+    .liquid-glass-v6 .management .center-kpi b { font-size:19px; }
+    .liquid-glass-v6 .management .center-kpi small { font-size:11.5px; }
+    .liquid-glass-v6 .management .center-card .nature {
+      padding-top:4px;
+      font-size:11.5px;
+      line-height:1.2;
+    }
+
+    #stage.projection-compact .management-grid,
+    #stage.projection-low .management-grid {
+      grid-template-columns:168px minmax(0,1fr);
+    }
+    #stage.projection-compact .leadership-count-full,
+    #stage.projection-compact .role-title-full,
+    #stage.projection-compact .role-responsibility-full { display:none; }
+    #stage.projection-compact .leadership-count-short,
+    #stage.projection-compact .role-title-short,
+    #stage.projection-compact .role-responsibility-short { display:inline; }
+    #stage.projection-compact .leadership-head strong { font-size:20px; }
+    #stage.projection-compact .leadership-zone .zone-title strong { font-size:22px; }
+    #stage.projection-compact .leadership-head em,
+    #stage.projection-compact .role-line b,
+    #stage.projection-compact .role-line i,
+    #stage.projection-compact .role-responsibility { font-size:18px; }
+    #stage.projection-compact .leadership-foot { display:none; }
+    #stage.projection-compact .management .cluster { grid-template-columns:94px minmax(0,1fr); }
+    #stage.projection-compact .management .center-card strong { font-size:26px; }
+    #stage.projection-compact .management .center-kpi b { font-size:25px; }
+    #stage.projection-compact .management .center-kpi small { font-size:18px; }
+
+    #stage.projection-low .leadership-shell { padding:8px; gap:5px; }
+    #stage.projection-low .leadership-zone .zone-title strong { font-size:26px; }
+    #stage.projection-low .leadership-head { padding-bottom:5px; }
+    #stage.projection-low .leadership-head strong { font-size:24px; line-height:1.28; }
+    #stage.projection-low .leadership-head em,
+    #stage.projection-low .role-line b,
+    #stage.projection-low .role-line i,
+    #stage.projection-low .role-responsibility { font-size:23.5px; line-height:1.24; }
+    #stage.projection-low .role-responsibility-short { display:none; }
+    #stage.projection-low .role-responsibility-low { display:inline; }
+    #stage.projection-low .leadership-role { padding:5px 6px; }
+    #stage.projection-low .leadership-foot { display:none; }
+    #stage.projection-low .digital-grid {
+      grid-template-rows:95px 95px 63px 64px;
+    }
+    #stage.projection-low .digital-grid .channel {
+      grid-template-columns:120px minmax(0,1fr);
+      gap:7px;
+      padding:5px 8px;
+    }
+    #stage.projection-low .digital-grid .channel-head { gap:2px; }
+    #stage.projection-low .digital-grid .channel-head strong,
+    #stage.projection-low .digital-grid .channel-head span {
+      font-size:23.5px;
+      line-height:1.12;
+    }
+    #stage.projection-low .digital-grid .chips { gap:4px; }
+    #stage.projection-low .digital-grid .chip {
+      min-height:32px;
+      padding:2px 5px;
+      font-size:23.5px;
+    }
+    #stage.projection-low .management .cluster { grid-template-columns:102px minmax(0,1fr); }
+    #stage.projection-low .management .center-card { padding:12px 9px 10px; }
+    #stage.projection-low .management .center-card strong { font-size:32px; line-height:1.12; }
+    #stage.projection-low .management .center-kpi { min-height:58px; padding:5px; }
+    #stage.projection-low .management .center-kpi b { font-size:30px; }
+    #stage.projection-low .management .center-kpi small { font-size:23px; }
+
+    /* 关闭状态保持在画布内透明隐藏，避免不可见面板扩大舞台滚动宽度。 */
+    .liquid-glass-v6 .drawer {
+      --drawer-open-width:920px;
+      left:100%;
+      right:auto;
+      width:0;
+      height:0;
+      transform:none;
+      opacity:0;
+      visibility:hidden;
+      pointer-events:none;
+      border-left:0;
+      overflow:hidden;
+      contain:strict;
+      content-visibility:hidden;
+      transition:none;
+    }
+    .liquid-glass-v6 .drawer.is-open {
+      left:auto;
+      right:0;
+      width:var(--drawer-open-width);
+      height:1080px;
+      transform:none;
+      opacity:1;
+      visibility:visible;
+      pointer-events:auto;
+      border-left:1px solid rgba(206,238,253,.28);
+      overflow:hidden;
+      contain:none;
+      content-visibility:visible;
+      transition-delay:0s;
+    }
+    .liquid-glass-v6 .drawer.is-open,
+    .liquid-glass-v6 .drawer.is-open * { transition:none !important; }
+    .liquid-glass-v6 .drawer.is-open * { visibility:visible; }
+    .liquid-glass-v6 .drawer:not(.is-open) > * { display:none !important; }
+    .liquid-glass-v6 .drawer.is-open > .drawer-top,
+    .liquid-glass-v6 .drawer.is-open > .drawer-content { display:block !important; }
+    .liquid-glass-v6 #stage.projection-compact .drawer { --drawer-open-width:960px; }
+    .liquid-glass-v6 #stage.projection-low .drawer { --drawer-open-width:1200px; }
+    .liquid-glass-v6 .annual-scene { transform:none; }
+    .liquid-glass-v6 .annual-scene.is-open { transform:none; }
+
+    @media (prefers-contrast:more) {
+      .center-kpi,
+      .leadership-role,
+      .panel-analysis,
+      .trend-change { border-color:currentColor; }
+    }
+  </style>
+</head>
+<body class="liquid-glass-v4 liquid-glass-v5 liquid-glass-v6">
+  <div id="viewport">
+    <a class="skip-link" href="#atlas">跳到管理和服务五层架构图</a>
+    <div id="stage" role="main" aria-label="南昌中心管理和服务架构图">
+      <div class="page-shell" id="page-shell">
+      <header class="masthead">
+        <div class="brand"><img alt="南昌住房公积金管理中心" width="432" height="54" src="data:image/png;base64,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" /></div>
+        <div class="brand-rule"></div>
+        <div class="title-wrap">
+          <h1>南昌中心管理和服务架构图</h1>
+          <button class="annual-entry" id="annual-entry" type="button" aria-haspopup="dialog" aria-controls="annual-scene">
+            <span class="annual-entry-years">2021—2025</span>
+            <strong>五年年报分析</strong>
+            <span class="annual-entry-action">进入专题 →</span>
+          </button>
+        </div>
+      </header>
+
+      <nav class="controls" aria-label="架构图筛选与视图">
+        <span class="control-label">业务筛选</span>
+        <div id="filter-group" style="display:flex;gap:8px"></div>
+        <span class="filter-status" id="filter-status" role="status" aria-live="polite" aria-atomic="true">全景关系</span>
+        <span class="control-separator"></span>
+        <span class="control-label">视图</span>
+        <div id="view-group" style="display:flex;gap:8px">
+          <button class="control-button view-button" type="button" data-view="all" aria-pressed="true">全景</button>
+          <button class="control-button view-button" type="button" data-view="management" aria-pressed="false">管理</button>
+          <button class="control-button view-button" type="button" data-view="service" aria-pressed="false">服务</button>
+          <button class="control-button view-button" type="button" data-view="data" aria-pressed="false">数据</button>
+        </div>
+        <button class="control-button" id="reset-button" type="button">一键复位</button>
+      </nav>
+
+      <section class="atlas" id="atlas" tabindex="-1" aria-label="管理和服务五层架构图">
+        <article class="zone leadership-zone" data-zone="leadership">
+          <header class="zone-header"><div class="zone-mark">L</div><div class="zone-title"><strong>领导决策层</strong><span>公开职务分工</span></div><div class="zone-count">班子3人</div></header>
+          <div class="zone-body leadership-grid" id="leadership-layer" data-qa="leadership-layer"></div>
+        </article>
+        <article class="zone management" data-zone="management">
+          <header class="zone-header"><div class="zone-mark">M</div><div class="zone-title"><strong>管理支撑层</strong><span>管理运行主体 · 10个正式科室 · 四组视觉聚合</span></div><div class="zone-count">管理支撑</div></header>
+          <div class="zone-body management-grid"><div id="center-card"></div><div class="clusters" id="departments"></div></div>
+        </article>
+        <article class="zone digital" data-zone="digital">
+          <header class="zone-header"><div class="zone-mark">D</div><div class="zone-title"><strong>数字服务与客服域</strong><span>网上大厅 · 移动服务 · 政务渠道 · 客服与终端</span></div><div class="zone-count">4类 / 12项公开触点</div></header>
+          <div class="zone-body digital-grid" id="digital-grid"></div>
+        </article>
+        <article class="zone offline business" data-zone="offline">
+          <header class="zone-header"><div class="zone-mark">B</div><div class="zone-title"><strong>业务经办层</strong><span>分支机构、中心服务触点、银行委托网络分开编码</span></div><div class="zone-count">区县覆盖 · 银行延伸</div></header>
+          <div class="zone-body offline-grid"><div class="branch-grid" id="branches"></div><div class="offline-right"><div class="touchpoints" id="touchpoints"></div><div id="bank-box"></div></div></div>
+        </article>
+        <article class="zone external" data-zone="external">
+          <header class="zone-header"><div class="zone-mark">X</div><div class="zone-title"><strong>外部协同域</strong><span class="zone-subtitle-full">中心协同边界｜正式对接、部分信息共享、业务协同、委托承办</span><span class="zone-subtitle-compact">中心协同边界</span></div><div class="zone-count">5组关系</div></header>
+          <div class="zone-body external-grid" id="external-grid"></div>
+        </article>
+      </section>
+
+      <footer class="footer">
+        <div class="legend"><strong>关系图例</strong><span class="legend-item"><i class="line-sample"></i>组织隶属 / 管理支撑</span><span class="legend-item"><i class="line-sample dashed"></i>业务协同</span><span class="legend-item"><i class="line-sample blue"></i>正式对接 / 部分信息共享</span></div>
+        <div class="footer-note">口径边界：中心服务窗口不是组织机构；常规银行专窗与县区贷后专窗不相加；公开触点数量不等于独立系统数量。</div>
+        <div class="source-stamp"><strong>公开资料核验至 2026-08-16</strong><br><span>机构设置、服务网点、银行专窗及相关公开资料</span></div>
+      </footer>
+      </div>
+
+      <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+      <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="drawer-title" inert>
+        <div class="drawer-top"><div class="drawer-kicker" id="drawer-kicker">节点详情</div><h2 id="drawer-title">详细信息</h2><button class="drawer-close" id="drawer-close" type="button" aria-label="关闭详情">×</button></div>
+        <div class="drawer-content" id="drawer-content"></div>
+      </aside>
+
+      <section class="annual-scene annual-topic" id="annual-scene" data-topic-panel role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="annual-title" inert>
+        <div class="annual-report-shell">
+          <header class="annual-report-header">
+            <button class="annual-back" id="annual-back" type="button" aria-label="返回管理和服务架构图">← 返回架构图</button>
+            <div class="annual-report-title">
+              <span>PUBLIC ANNUAL REPORT / 公开年报专题</span>
+              <h2 id="annual-title">南昌住房公积金五年发展分析</h2>
+              <p>2021—2025｜规模、资金使用与住房支持结构</p>
+            </div>
+            <div class="annual-report-status"><strong>5</strong><span>份官方年报<br>合并口径</span></div>
+          </header>
+          <nav class="annual-tabs" id="annual-tabs" aria-label="年报分析专题视图">
+            <button type="button" data-annual-view="overview" aria-pressed="true">领导总览</button>
+            <button type="button" data-annual-view="structure" aria-pressed="false">规模与结构</button>
+            <button type="button" data-annual-view="events" aria-pressed="false">年度事件</button>
+            <button type="button" data-annual-view="method" aria-pressed="false">口径与来源</button>
+            <span class="annual-tabs-note" id="annual-scroll-cue" aria-live="polite">数据不是科室绩效｜2023年设口径事件标记</span>
+          </nav>
+          <div class="annual-content" id="annual-content" tabindex="0"></div>
+          <footer class="annual-source-track" id="annual-source-track" aria-label="五年年报官方来源"></footer>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const SOURCES = {
+      center:'https://ncgjj.nc.gov.cn/nczfgjj/zxjj/202012/5bbdb82fac3e4d5dac167da8d773d0d6.shtml',
+      governance:'https://ncgjj.nc.gov.cn/nczfgjj/ldxx01/202012/b22b1489051e4d139e5880a02df5d67b.shtml',
+      leadership:'https://ncgjj.nc.gov.cn/nczfgjj/nsks/202010/a0d1f38279c64b49977b24a27232403d.shtml',
+      organization:'https://ncgjj.nc.gov.cn/nczfgjj/zxfzjg/202010/971dc2dd271540848ebf149ce22a71ed.shtml',
+      outlets:'https://ncgjj.nc.gov.cn/nczfgjj/fwwddz/list_no_tt.shtml',
+      banks:'https://ncgjj.nc.gov.cn/nczfgjj/zyts/202111/ac98317fa5954a6d93d8e6286b7683c7.shtml',
+      loanAfter:'https://ncgjj.nc.gov.cn/nczfgjj/zyts/202201/fdcc78c7e9d94c978bfd9dfeecf2e330.shtml',
+      annualIndex:'https://ncgjj.nc.gov.cn/nczfgjj/xxgknb/list.shtml',
+      annual2021:'https://ncgjj.nc.gov.cn/nczfgjj/tztg/202203/4a2e1fec0053464198bfc91c1ee00786.shtml',
+      annual2022:'https://ncgjj.nc.gov.cn/nczfgjj/tztg/202303/518de90925e44fc99654a950b372b38d.shtml',
+      annual2023:'https://ncgjj.nc.gov.cn/nczfgjj/tztg/202403/b257c4acdf8d4ab69140ceaaaf3b2f30.shtml',
+      annual2024:'https://mp.weixin.qq.com/s/WU9U6IK-veDkqwMMNc8isw',
+      annual2025:'https://mp.weixin.qq.com/s/NO0PqYDZqnCaSZh456FE8Q',
+      oneThing:'https://www.nc.gov.cn/ncszf/dwzsku/202502/557c1401518547d69d606df88371b43f.shtml',
+      onlineChannels:'https://ncgjj.nc.gov.cn/nczfgjj/tztg/202204/aa68886b2eb74117b044d48ac631bd0f.shtml',
+      unitOnlineGuide:'https://ncgjj.nc.gov.cn/nczfgjj/dwgl/201807/f8f677524bad4f03aeaf96c81eb4c95e.shtml',
+      personalHall:'https://weixin.ncgjj.com.cn:7970/netface/login.jsp#per',
+      unitHall:'https://weixin.ncgjj.com.cn:7990/netface/login.jsp#corp',
+      developerHall:'https://weixin.ncgjj.com.cn:7980/netface/login.jsp#dev',
+      jiangxiService:'https://nc.jxzwfww.gov.cn//col/col84589/index.html?itemName=%E4%BD%8F%E6%88%BF%E5%85%AC%E7%A7%AF%E9%87%91&flag=gj',
+      home:'https://ncgjj.nc.gov.cn/'
+    };
+
+    const LEADERSHIP_ROLES = [
+      {
+        id:'director',
+        title:'党组书记、主任',
+        count:'1人',
+        summary:'主持中心全面工作',
+        short:'全面工作',
+        low:'主持全面工作',
+        responsibility:'主持中心全面工作。',
+        divisions:''
+      },
+      {
+        id:'chief_accountant',
+        title:'党组成员、总会计师',
+        count:'1人',
+        summary:'协助主任负责贷款、资金、风险与数字化建设',
+        short:'贷款 · 财务资金 · 风险稽核',
+        low:'贷款 · 资金 · 风控',
+        responsibility:'协助主任负责住房公积金贷款政策制定和业务管理，以及支部、工会、组织人事、计划财务、资金运作、风险防控、稽核审计、数字化建设和发展等工作。',
+        divisions:'组织人事科、信贷科、财务科、稽核科、信息科、铁路分中心、驻新建区办事处、驻进贤县办事处。'
+      },
+      {
+        id:'deputy_director',
+        title:'党组成员、副主任',
+        count:'1人',
+        summary:'协助主任负责归集、提取、扩面、政务与法治工作',
+        short:'归集提取 · 扩面 · 政务服务',
+        low:'归提 · 扩面 · 政务',
+        responsibility:'协助主任负责住房公积金归集、提取政策制定和业务管理，以及建制扩面、政务服务改革、行政执法、行政诉讼、法治政府建设、信用建设、信访投诉、纪检监察、信息宣传等工作。',
+        divisions:'办公室、归集科、提取科、政策法规科、综合服务科、驻南昌县办事处、驻安义县办事处、驻湾里办事处。'
+      }
+    ];
+
+    const DATA = {
+      filters:['全部','归集','提取','贷款','资金','客服','风险','数据'],
+      center:{id:'center',name:'南昌住房公积金管理中心',type:'管理运行主体',nature:'南昌市人民政府直属公益一类事业单位',summary:'执行南昌住房公积金管理委员会决策，负责本行政区域住房公积金归集、管理和使用。',tags:['归集','提取','贷款','资金','客服','风险','数据'],sources:[['中心简介',SOURCES.center],['机构设置与职能',SOURCES.organization]]},
+      departments:[
+        {id:'collection',name:'归集科',cluster:'核心业务',tags:['归集'],summary:'负责归集政策、业务管理、宣传解释及办事处归集业务指导、监管与考核。'},
+        {id:'withdrawal',name:'提取科',cluster:'核心业务',tags:['提取'],summary:'负责提取政策、业务管理、宣传解释及办事处提取业务指导、监管与考核。'},
+        {id:'credit',name:'信贷科',cluster:'核心业务',tags:['贷款'],summary:'负责贷款政策、流程和业务管理，以及合作单位培训、监督考核和县区贷款业务指导。'},
+        {id:'finance',name:'财务科',cluster:'运营服务',tags:['资金'],summary:'负责公积金及保证金核算、财务报表分析、存款账户和管理费用核算。'},
+        {id:'information',name:'信息科',cluster:'运营服务',tags:['数据','客服'],summary:'负责应用软件开发、优化、维护、运行监控和网上业务技术支持。'},
+        {id:'service',name:'综合服务科',cluster:'运营服务',tags:['客服'],summary:'负责综合服务平台运营管理及合作单位指导培训。'},
+        {id:'audit',name:'稽核科',cluster:'风险规范',tags:['风险','数据'],summary:'负责业务监督检查、统计年报、归集使用计划、资金使用计划、风险和绩效。'},
+        {id:'legal',name:'政策法规科',cluster:'风险规范',tags:['风险'],summary:'负责法规政策、行政执法、合规审查、骗提骗贷核查和司法协助。'},
+        {id:'office',name:'办公室',cluster:'综合保障',tags:['综合','档案'],summary:'负责文电材料、档案、资产采购、保密、协调和后勤保障。'},
+        {id:'hr',name:'组织人事科',cluster:'综合保障',tags:['综合'],summary:'负责人事、机构编制、绩效、党建、工会和退休人员管理。'}
+      ],
+      branches:[
+        {id:'nanchang_county',name:'驻南昌县办事处',formal:'南昌住房公积金管理中心驻南昌县办事处',code:'南',address:'南昌市南昌县小蓝经济技术开发区富山大道1128号南昌县政务服务中心一楼',phone:'0791-85735683'},
+        {id:'xinjian',name:'驻新建区办事处',formal:'南昌住房公积金管理中心驻新建区办事处',code:'新',address:'南昌市新建区长堎街道长麦南路6号新建区政务服务中心一楼',phone:'0791-83731620'},
+        {id:'anyi',name:'驻安义县办事处',formal:'南昌住房公积金管理中心驻安义县办事处',code:'安',address:'南昌市安义县龙津镇前进东路455号安义县政务服务中心二楼',phone:'0791-83422122'},
+        {id:'jinxian',name:'驻进贤县办事处',formal:'南昌住房公积金管理中心驻进贤县办事处',code:'进',address:'南昌市进贤县民和路718号进贤县政务服务中心二楼',phone:'0791-85664392'},
+        {id:'wanli',name:'驻湾里办事处',formal:'南昌住房公积金管理中心驻湾里办事处',code:'湾',address:'南昌市新建区岭秀湖1号湾里管理局便民服务中心二楼公积金窗口',phone:'0791-83785725'},
+        {id:'railway',name:'铁路分中心',formal:'南昌住房公积金管理中心铁路分中心',code:'铁',address:'南昌市西湖区二七南路495号海林大厦附楼3楼',phone:'0791-86128785',note:'服务铁路缴存群体，具体业务边界以现行指南为准；完整业务边界待中心确认。'}
+      ],
+      touchpoints:[
+        {id:'city_hall',name:'市城区办事大厅',formal:'南昌住房公积金管理中心市城区办事大厅',address:'南昌市红谷滩区凤凰洲香江路199号房产交易市场3楼',hotline:'0791-12345、12329'},
+        {id:'citizen_center',name:'驻南昌市民中心服务窗口',formal:'南昌住房公积金管理中心驻南昌市民中心服务窗口',address:'南昌市红谷滩区北龙蟠街993号南昌市民中心',hotline:'0791-12345、12329'}
+      ],
+      online:[
+        {
+          id:'web',name:'网上大厅',items:['中心官网','个人网上业务大厅','单位网上业务大厅','开发商网上业务大厅'],tags:['归集','提取','贷款','数据'],
+          summary:'以中心官网为总入口，面向缴存职工、单位经办人和开发企业提供分角色网上服务。',
+          entries:[
+            {name:'中心官网',audience:'社会公众',access:'浏览器直接访问',scope:'政策公告、办事指南、公开信息及各类网上大厅入口。',url:SOURCES.home},
+            {name:'个人网上业务大厅',audience:'缴存职工',access:'中心官网进入或直接访问',scope:'个人缴存、提取、贷款信息查询及已公开的线上业务。',url:SOURCES.personalHall},
+            {name:'单位网上业务大厅',audience:'单位经办人',access:'中心官网进入或直接访问',scope:'单位汇补缴、人员变动等单位业务；具体事项以登录后页面为准。',url:SOURCES.unitHall},
+            {name:'开发商网上业务大厅',audience:'开发企业',access:'中心官网进入或直接访问',scope:'住房公积金贷款申请相关业务；具体事项以登录后页面为准。',url:SOURCES.developerHall}
+          ],
+          sources:[['中心官网',SOURCES.home],['线上办理渠道公开说明',SOURCES.onlineChannels],['单位网上业务系统申办',SOURCES.unitOnlineGuide]]
+        },
+        {
+          id:'mobile',name:'移动服务',items:['南昌公积金微信公众号','南昌公积金App','全国住房公积金公共服务小程序'],tags:['提取','贷款','数据'],
+          summary:'覆盖中心自有移动端和全国公共服务入口，面向个人查询、提取及部分贷款相关服务。',
+          entries:[
+            {name:'南昌公积金微信公众号',audience:'缴存职工',access:'微信搜索“南昌公积金”',scope:'个人查询、提取及部分贷款相关服务，以公众号实时菜单为准。'},
+            {name:'南昌公积金App',audience:'缴存职工',access:'通过中心公开渠道下载安装',scope:'个人缴存、提取、贷款信息查询及已公开移动服务。'},
+            {name:'全国住房公积金公共服务小程序',audience:'全国缴存职工',access:'微信或支付宝搜索小程序名称',scope:'全国统一公共服务入口，具体事项以小程序实时展示为准。'}
+          ],
+          sources:[['线上办理渠道公开说明',SOURCES.onlineChannels],['中心官网',SOURCES.home]]
+        },
+        {
+          id:'government',name:'政务渠道',items:['支付宝赣服通','江西政务服务网'],tags:['提取','贷款','数据'],note:'江西政务服务网当前公积金事项清单待中心确认。',
+          summary:'将部分住房公积金事项纳入省市政务服务入口，具体可办范围按平台实时清单确认。',
+          entries:[
+            {name:'支付宝赣服通',audience:'缴存职工',access:'支付宝搜索“赣服通”，进入南昌市公积金专区',scope:'个人信息查询及部分提取等已公开事项。'},
+            {name:'江西政务服务网',audience:'个人与单位',access:'浏览器访问住房公积金专区',scope:'公开政务服务事项入口；当前完整公积金事项清单待中心确认。',url:SOURCES.jiangxiService}
+          ],
+          sources:[['江西政务服务网住房公积金专区',SOURCES.jiangxiService],['线上办理渠道公开说明',SOURCES.onlineChannels],['贷款购房“一件事”',SOURCES.oneThing]]
+        },
+        {
+          id:'support',name:'客服与终端',items:['自助终端','12329','12345'],tags:['客服'],note:'12329、12345后台分工和数据访问边界待中心确认。',
+          summary:'以线下自助设备和两条公开热线承接查询、咨询及政务服务转接。',
+          entries:[
+            {name:'自助终端',audience:'现场办事群众',access:'中心公开办事大厅自助服务区',scope:'自助查询和已公开的终端服务，具体设备与事项以现场为准。'},
+            {name:'12329',audience:'缴存职工与单位',access:'拨打12329',scope:'住房公积金咨询服务；具体服务时段和后台访问边界待中心确认。'},
+            {name:'12345',audience:'社会公众',access:'拨打0791-12345',scope:'南昌政务服务热线咨询与转接；与12329的后台分工待中心确认。'}
+          ],
+          sources:[['中心官网公开热线',SOURCES.home],['线上办理渠道公开说明',SOURCES.onlineChannels]]
+        }
+      ],
+      external:[
+        {id:'national',name:'全国平台',relation:'正式对接',items:['全国住房公积金数据平台','全国异地转移接续平台'],tags:['归集','数据'],sources:[['2023年度报告',SOURCES.annual2023]]},
+        {id:'realestate',name:'住房交易链条',relation:'正式对接 / 业务协同',items:['市不动产登记系统','住房公积金贷款购房“一件事”','开发企业'],tags:['贷款','数据'],sources:[['贷款购房“一件事”',SOURCES.oneThing],['2023年度报告',SOURCES.annual2023]]},
+        {id:'cross_region',name:'跨区域协同',relation:'业务协同',items:['跨省通办','异地购房提取','其他城市公积金中心'],tags:['归集','提取','贷款'],sources:[['中心官网',SOURCES.home]]},
+        {id:'government_data',name:'政务数据协同',relation:'部分信息共享',items:['公安','民政','房管/不动产','人社/社保','市场监管','市政务数据共享平台'],tags:['归集','提取','贷款','数据'],note:'仅能表述为部分信息共享，不等于全面、全量或实时互通。',sources:[['2023年度报告',SOURCES.annual2023]]},
+        {id:'finance_ext',name:'金融机构协同',relation:'委托承办 / 历史接入',items:['受委托缴存银行2家','受委托贷款银行12家','提取合作银行12家','人民银行征信系统'],tags:['归集','提取','贷款','资金','数据'],note:'受托、合作与专窗属于不同口径；2019年公开11家银行数据直连，当前数量及征信查询机制待中心确认。',sources:[['银行业务专窗',SOURCES.banks],['2023年度报告',SOURCES.annual2023]]}
+      ],
+      bankWindows:[
+        ['工商银行苏圃支行','红谷滩区丰和北大道99号'],['工商银行南昌广州路支行','青云谱区广州路777号'],['工商银行南昌永富支行','西湖区桃花街道云锦路199号'],['建设银行南昌丰和支行','红谷滩区怡园路555号商业一栋店面一层101-105室'],['建设银行南昌东湖支行','东湖区江边开发区17号商业办公楼第1-2层'],['中国银行南昌市东湖支行营业部','东湖区八一大道378号'],['中国银行南昌市艾溪湖支行','青山湖区高新开发区昌东大道7199号1号楼102室'],['中信银行南昌高新支行','青山湖区高新七路1266号'],['招商银行南昌青山湖支行','青山湖区南京东路399号天御国际大厦107-110室'],['交通银行南昌九龙湖支行','红谷滩区三清大道388号明园商业大楼3号商业楼'],['农业银行南昌西湖支行','青云谱区施尧路1111号水榭花都17号商业楼'],['江西银行南昌高新支行','高新开发区火炬大街188号丰源智能大厦'],['邮政储蓄银行南昌市新洲路支行','西湖区新洲路106号'],['北京银行南昌高新支行','高新开发区紫阳大道2999号'],['兴业银行赣江新区支行','南昌经开区广兰大道888号南天阳光小区49号楼'],['九江银行赣江新区分行','南昌经开区双港西大街528号']
+      ]
+    };
+
+    const ANNUAL_REPORTS = {
+      years:['2021','2022','2023','2024','2025'],
+      sources:[SOURCES.annual2021,SOURCES.annual2022,SOURCES.annual2023,SOURCES.annual2024,SOURCES.annual2025],
+      scope:'南昌市住房公积金年度报告合并口径（含省直、铁路相关数据；2021—2022年铁路分项单列，2023年起铁路业务并入市中心分项）。数据仅用于呈现本科室职责相关的业务运行背景；这些数据不是本科室独立产出，不作为科室绩效。',
+      departments:{
+        collection:{
+          label:'归集运行数据',
+          metrics:[
+            {label:'新开户职工',type:'年度流量',unit:'万人',values:['14.27','12.12','12.18','12.14','11.29']},
+            {label:'实缴单位',type:'年度覆盖规模',unit:'家',values:['14,993','16,974','19,926','21,808','22,936']},
+            {label:'实缴职工',type:'年度覆盖规模',unit:'万人',values:['93.51','96.80','100.30','102.45','102.05']},
+            {label:'缴存额',type:'年度流量',unit:'亿元',values:['192.71','208.67','215.51','235.78','240.17']},
+            {label:'缴存余额',type:'年末余额',unit:'亿元',values:['517.87','595.21','654.55','725.13','797.07']}
+          ],
+          notes:['“实缴单位、实缴职工”为年度实缴覆盖规模，不是年末余额。','2024年开始实施灵活就业人员建缴政策，覆盖对象有所扩展。']
+        },
+        withdrawal:{
+          label:'提取运行数据',
+          metrics:[
+            {label:'提取职工人数',type:'年度发生规模',unit:'万人',values:['38.64','40.98','44.47','48.52','51.11']},
+            {label:'提取额',type:'年度流量',unit:'亿元',values:['126.02','131.32','156.17','165.19','168.23']},
+            {label:'提取额占当年缴存额',type:'年度比率',unit:'%',values:['65.39','62.93','72.46','70.06','70.05']},
+            {label:'提取总额',type:'年末累计值',unit:'亿元',values:['863.15','994.47','1,150.64','1,315.83','1,484.06']}
+          ],
+          notes:['“提取职工人数”不等于办理人次。','提取比率为当年提取额占当年缴存额的比例，与累计提取总额不是同类指标。']
+        },
+        credit:{
+          label:'个人住房贷款数据',
+          metrics:[
+            {label:'发放个人住房贷款笔数',type:'年度流量',unit:'按原文精度',values:['15,406笔','1.88万笔','2.42万笔','1.62万笔','1.53万笔']},
+            {label:'发放个人住房贷款额',type:'年度流量',unit:'亿元',values:['69.32','102.07','139.32','96.63','99.40']},
+            {label:'回收个人住房贷款额',type:'年度流量',unit:'亿元',values:['42.06','45.47','56.18','65.17','73.67']},
+            {label:'个人住房贷款余额',type:'年末余额',unit:'亿元',values:['348.78','405.37','488.50','519.97','545.70']},
+            {label:'个贷余额占缴存余额',type:'年末比率',unit:'%',values:['67.35','68.10','74.63','71.71','68.46']}
+          ],
+          notes:['2021年贷款笔数披露到个位，2022—2025年按“万笔”披露，展示保留年报原精度。','2023年报“资金运用率”段落年份疑似误写；74.63%按贷款段落及余额校验归入2023年末。']
+        },
+        finance:{
+          label:'资金与财务数据',
+          metrics:[
+            {label:'住房公积金存款',type:'年末余额',unit:'亿元',values:['173.53','197.18','178.34','211.09','258.01']},
+            {label:'业务收入',type:'年度流量',unit:'万元',values:['157,286.64','178,392.77','194,228.07','213,406.27','202,896.59']},
+            {label:'业务支出',type:'年度流量',unit:'万元',values:['79,112.47','90,912.26','102,186.82','112,698.87','123,375.75']},
+            {label:'增值收益',type:'年度流量',unit:'万元',values:['78,174.17','87,480.51','92,041.25','100,707.40','79,520.85']},
+            {label:'增值收益率',type:'年度比率',unit:'%',values:['1.61','1.56','1.47','1.46','1.04']}
+          ],
+          notes:['住房公积金存款为年末资金存量，与年度收入、支出、增值收益不属于同一类型。','2024年存款分项合计与报告总额差0.01亿元，此处保留报告总额。']
+        },
+        information:{
+          label:'年报公开的数字化与技术支持事项',
+          facts:[
+            '业务离柜率达93%；单位网厅可办12种日常高频业务；开展7×24小时政策咨询服务。',
+            '实现企业注销“一网通办”；“跨省通办”新增2项、累计达17项。',
+            '铁路住房公积金信息系统、数据库和业务标准实现统一；4项“一件事”业务上线；推进不动产抵押登记网上办。',
+            '完成职工退休、企业破产信息核查、上市合法合规核查、信息变更及迁移登记等“一件事”改革；贷款购房“一件事”实现线下办理。',
+            '个人住房贷款购房“一件事”网上集成联办；开通单位版“AI智能+人工”7×24小时客服；开展数据质量提升和历史征信数据切换。'
+          ],
+          notes:['五年年报没有连续披露同口径的“网办率”，因此按年度公开事项列示，不拼成伪趋势。']
+        },
+        service:{
+          label:'年度服务对象与业务规模',
+          metrics:[
+            {label:'实缴职工',type:'年度服务对象规模',unit:'万人',values:['93.51','96.80','100.30','102.45','102.05']},
+            {label:'提取人数',type:'年度发生规模',unit:'万人',values:['38.64','40.98','44.47','48.52','51.11']},
+            {label:'发放个人住房贷款笔数',type:'年度发生规模',unit:'按原文精度',values:['15,406笔','1.88万笔','2.42万笔','1.62万笔','1.53万笔']}
+          ],
+          notes:['该组数据用于表示中心年度服务对象与业务规模，不是综合服务科办件量或绩效。']
+        },
+        audit:{
+          label:'运行、资金与风险数据',
+          metrics:[
+            {label:'资金运用率',type:'年末比率',unit:'%',values:['67.35','68.10','74.63','71.71','68.46']},
+            {label:'贷款风险准备金余额',type:'年末余额',unit:'万元',values:['83,360.55','94,678.64','110,949.80','117,771.26','122,918.54']},
+            {label:'个人住房贷款风险公开口径',type:'年末比率',unit:'按年报原称',values:['逾期率0.07‰','逾期率0.08‰','逾期率0.06‰','逾期率0.05‰','不良率0.27‰']},
+            {label:'住房贡献率',type:'年度比率',unit:'%',values:['89.82','97.23','117.49','92.08','95.85']}
+          ],
+          notes:['2024年前披露“逾期率”，2025年改为“不良率”，定义发生变化，不作连续同比。','住房贡献率超过100%只表示当年贷款发放与住房消费提取合计高于当年缴存流入，不直接等同风险。']
+        },
+        legal:{
+          label:'年报公开的政策参数与调整事项',
+          metrics:[
+            {label:'单缴存职工贷款最高额度',type:'年度公开参数',unit:'万元',values:['50','70','70','80','100']},
+            {label:'双缴存职工贷款最高额度',type:'年度公开参数',unit:'万元',values:['60','80','80','90','120']},
+            {label:'多子女家庭贷款额度最高上浮',type:'年报公开参数',unit:'按原文',values:['未披露','未披露','20%','20%','二孩20% / 三孩30%']}
+          ],
+          facts:[
+            '推出“商转公”组合贷款；开发企业贷款担保保证金缴交比例由10%下调至5%。',
+            '租房提取额度调至每月1500元（单身职工减半）；首套、二套住房最低首付比例分别调至20%、30%。',
+            '多子女家庭租房提取和贷款额度上浮20%；推出提取公积金支付购房首付款政策。',
+            '实施灵活就业人员建缴政策；多子女家庭租房提取及贷款额度上浮20%；阶段性实施“既提又贷”。',
+            '二孩家庭贷款额度上浮20%，三孩家庭上浮30%；租房提取额度调至每月2400元；购房提取时限由2年放宽至5年。'
+          ],
+          notes:['上表为报告年度披露的普通单、双缴存职工最高贷款额度；多子女家庭等政策上浮单独列在年度事项中。']
+        },
+        office:{
+          label:'机构与管委会运行数据',
+          metrics:[
+            {label:'中心内设科室',type:'年报机构概况',unit:'个',values:['9','9','10','10','10']},
+            {label:'县（区）办事处',type:'年报机构概况',unit:'个',values:['5','5','5','5','5']},
+            {label:'年报披露的分中心',type:'年报机构概况',unit:'个',values:['2','2','2','2','2']},
+            {label:'管委会委员',type:'年报机构概况',unit:'名',values:['29','29','29','29','29']},
+            {label:'管委会会议',type:'年度召开次数',unit:'次',values:['1','1','1','1','1']}
+          ],
+          notes:['管委会数据为年报“机构概况”公开信息，不表示管委会属于南昌中心内部机构。','年报持续披露“省直、铁路2个分中心”；省直分中心为管委会审议范围内的并列单元，非南昌中心内部机构，因此未纳入首屏组织架构。','科室由9个增至10个为年报机构数量变化，本页不对调整原因作推断。']
+        },
+        hr:{
+          label:'从业人员数据',
+          metrics:[
+            {label:'从业人员',type:'年报机构概况',unit:'人',values:['183','189','180','180','177']},
+            {label:'在编人员',type:'年报机构概况',unit:'人',values:['105','110','92','94','92']},
+            {label:'非在编人员',type:'年报机构概况',unit:'人',values:['78','79','88','86','85']}
+          ],
+          notes:['数据按各年年报“住房公积金管理中心”机构概况原值列示，不等于组织人事科人员数或绩效。']
+        }
+      }
+    };
+
+    const REPORT_DATA = {
+      years:[2021,2022,2023,2024,2025],
+      sources:[SOURCES.annual2021,SOURCES.annual2022,SOURCES.annual2023,SOURCES.annual2024,SOURCES.annual2025],
+      scope:'南昌市住房公积金年度报告合并口径。2021—2022年总量包含市中心、省直分中心、铁路分中心；2023年起市中心全面接收铁路公积金业务。数据用于中心发展与业务结构分析，不代表任何科室绩效。',
+      mainFlows:[
+        {id:'contribution',label:'当年缴存额',unit:'亿元',color:'#0b8eb0',values:[192.71,208.67,215.51,235.78,240.17]},
+        {id:'withdrawal',label:'当年提取额',unit:'亿元',color:'#2c72c7',values:[126.02,131.32,156.17,165.19,168.23]},
+        {id:'loan',label:'个人住房贷款发放额',unit:'亿元',color:'#c26a20',values:[69.32,102.07,139.32,96.63,99.40]}
+      ],
+      scaleAndOperation:[
+        {label:'实缴单位',unit:'家',values:[14993,16974,19926,21808,22936],type:'年度覆盖规模',color:'#0b8eb0',change:'+53.0%',changeMode:'percent',analysisKind:'计算',analysis:'五年增加7,943家，年度实缴覆盖单位持续扩大。'},
+        {label:'实缴职工',unit:'万人',values:[93.51,96.80,100.30,102.45,102.05],type:'年度覆盖规模',color:'#2c72c7',change:'+9.1%',changeMode:'percent',analysisKind:'计算',analysis:'五年增长9.1%，但2025较2024减少0.40万人（-0.39%）。'},
+        {label:'个贷率',unit:'%',values:[67.35,68.10,74.63,71.71,68.46],type:'年末余额比率',color:'#7562b4',change:'+1.11个百分点',changeMode:'percentage-point',analysisKind:'计算',analysis:'2023达74.63%峰值，2025较峰值回落6.17个百分点；不直接评价优劣。'},
+        {label:'提取率',unit:'%',values:[65.39,62.93,72.46,70.06,70.05],type:'当年流量比率',color:'#c26a20',change:'+4.66个百分点',changeMode:'percentage-point',analysisKind:'计算',analysis:'2023达72.46%，2024—2025稳定在约70%；不直接等同资金压力。'}
+      ],
+      benefitStructure:[
+        {label:'首套住房占比',unit:'%',values:[76.12,68.82,70.05,79.09,89.72],type:'贷款职工结构',color:'#137fa1',change:'+13.60个百分点',changeMode:'percentage-point',analysisKind:'计算',analysis:'2025较2022低点提高20.90个百分点；分母为贷款职工。',note:'贷款职工中购买首套住房申请贷款占比，不是贷款金额占比。'},
+        {label:'二手房占比',unit:'%',values:[25.20,31.45,35.23,39.43,42.38],type:'贷款笔数结构',color:'#6d58ac',change:'+17.18个百分点',changeMode:'percentage-point',analysisKind:'计算',analysis:'五年连续提高；分母为发放贷款笔数。',note:'发放贷款笔数中购买二手房占比。'},
+        {label:'租房提取占比',unit:'%',values:[4.03,5.13,5.09,6.47,8.69],type:'提取金额结构',color:'#b7621b',change:'+4.66个百分点',changeMode:'percentage-point',analysisKind:'计算',analysis:'约为2021年的2.16倍；分母为提取金额，并非人数。',note:'提取金额中租赁住房占比，不是提取人数占比。'}
+      ],
+      yearEndBalances:[
+        {label:'年末缴存余额',unit:'亿元',values:[517.87,595.21,654.55,725.13,797.07],change:'+53.9%',changeMode:'percent',analysisKind:'计算',analysis:'五年增加279.20亿元；属于年末存量，不能与年度流量相加。'},
+        {label:'年末个人住房贷款余额',unit:'亿元',values:[348.78,405.37,488.50,519.97,545.70],change:'+56.5%',changeMode:'percent',analysisKind:'计算',analysis:'五年增加196.92亿元；余额增长不等于当年发放额增长。'}
+      ],
+      insights:[
+        {value:'+24.6%',meta:'2025较2021',title:'缴存额保持增长',copy:'由192.71亿元增至240.17亿元；2025同比增长1.86%，为2022—2025四个年度同比增速中的最低值。'},
+        {value:'139.32',meta:'亿元｜2023峰值',title:'贷款发放呈周期波动',copy:'2025为99.40亿元，较2023峰值低28.7%，不能只讲端点增长。',warm:true},
+        {value:'2.16倍',meta:'2025 / 2021',title:'租房支持结构上升',copy:'租房提取金额占比由4.03%提高至8.69%。'}
+      ],
+      narrative:[
+        '缴存基本盘持续扩大，但2025年实缴职工较2024年小幅下降0.39%，下一阶段不能只看规模增长。',
+        '贷款发放在2023年达到五年峰值后回落，应结合市场、政策和铁路并入口径解释。',
+        '首套住房、二手房贷款和租房提取三项占比均高于2021年；三者分母不同，应分别观察。',
+        '实缴单位增长快于实缴职工，单位侧服务对象可能更分散；该判断为汇总数据推断，不能据此认定小微企业增加。'
+      ],
+      events:[
+        {year:2021,title:'数字服务与银行专窗扩展',tags:['业务离柜率93%','12个银行网点','7×24小时客服']},
+        {year:2022,title:'贷款与服务政策调整',tags:['最高额度70/80万元','首套/二套首付20%/30%','跨省通办累计17项']},
+        {year:2023,title:'铁路业务全面接收',tags:['铁路业务并入','多子女上浮20%','省内贷款一体化','提取支付首付款'],break:true},
+        {year:2024,title:'就近办与交易便利化',tags:['最高额度80/90万元','既提又贷','全面异地贷款','二手房带押过户']},
+        {year:2025,title:'住房支持与线上联办强化',tags:['最高额度100/120万元','二孩+20%/三孩+30%','租房2400元/月','购房一件事网上联办']}
+      ],
+      redLines:[
+        '当年缴存额、提取额和贷款发放额是年度流量；缴存余额、贷款余额是年末存量；累计值是历年累计量，三类不得混算。',
+        '三项年度流量不得相加称为“业务总规模”，否则会发生重复计量。',
+        '2023铁路业务并入口径必须标记，不得把当年变化全部解释为自然增长或政策效果。',
+        '首套、二手房、租房提取占比分属贷款职工、贷款笔数、提取金额三种分母，不得横向相加。',
+        '2025风险指标由逾期率改披露为不良率，本专题不将两者拼成连续趋势。',
+        '因果判断只能写为同期变化或可能相关，需结合明细数据进一步验证。'
+      ]
+    };
+
+    const clusterConfig = {
+      '核心业务':{color:'#1976d2',label:'3科室'},
+      '运营服务':{color:'#0097a7',label:'3科室'},
+      '风险规范':{color:'#6750a4',label:'2科室'},
+      '综合保障':{color:'#60758a',label:'2科室'}
+    };
+    const externalCompactText = {
+      national:'数据平台 · 异地转移平台',
+      realestate:'不动产 · 购房一件事 · 开发企业',
+      cross_region:'跨省通办 · 异地提取 · 其他公积金中心',
+      government_data:'公安/民政/不动产/社保/市场监管/政务数据平台',
+      finance_ext:'缴存与贷款受托行 · 提取合作行 · 征信'
+    };
+    const zoneMap = {leadership:'leadership',department:'management',center:'management',branch:'offline',touchpoint:'offline',bank:'offline',online:'digital',external:'external'};
+    let activeFilter = '全部';
+    let activeView = 'all';
+    let lastFocused = null;
+    let annualLastFocused = null;
+    let annualView = 'overview';
+
+    const stage = document.getElementById('stage');
+    const pageShell = document.getElementById('page-shell');
+    const skipLink = document.querySelector('.skip-link');
+    const drawer = document.getElementById('drawer');
+    const drawerBackdrop = document.getElementById('drawer-backdrop');
+    const drawerClose = document.getElementById('drawer-close');
+    const drawerTitle = document.getElementById('drawer-title');
+    const drawerKicker = document.getElementById('drawer-kicker');
+    const drawerContent = document.getElementById('drawer-content');
+    const filterStatus = document.getElementById('filter-status');
+    const annualEntry = document.getElementById('annual-entry');
+    const annualScene = document.getElementById('annual-scene');
+    const annualBack = document.getElementById('annual-back');
+    const annualTabs = document.getElementById('annual-tabs');
+    const annualContent = document.getElementById('annual-content');
+    const annualScrollCue = document.getElementById('annual-scroll-cue');
+    const annualSourceTrack = document.getElementById('annual-source-track');
+    const brandLogo = document.querySelector('.brand img');
+    brandLogo.setAttribute('width','432');
+    brandLogo.setAttribute('height','54');
+
+    function esc(value) { return String(value ?? '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c])); }
+    function fitStage() {
+      const scale=Math.min(innerWidth/1920,innerHeight/1080);
+      stage.style.transform=`translate(-50%,-50%) scale(${scale})`;
+      stage.classList.toggle('projection-compact',scale<0.86);
+      stage.classList.toggle('projection-low',scale<0.65);
+      requestAnimationFrame(updateAnnualScrollCue);
+    }
+    function links(items=[]) { return `<div class="source-links">${items.map(([label,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`).join('')}</div>`; }
+    function chips(items=[]) { return `<div class="drawer-chip-list">${items.map(item=>`<span class="drawer-chip">${esc(item)}</span>`).join('')}</div>`; }
+    function meta(rows) { return `<div class="detail-meta">${rows.map(([k,v])=>`<div class="key">${esc(k)}</div><div class="value">${v}</div>`).join('')}</div>`; }
+    function section(title,html) { return `<section class="detail-section"><h3>${esc(title)}</h3>${html}</section>`; }
+    function accessDirectory(entries=[]) {
+      return `<div class="access-directory">${entries.map((entry,index)=>`<article class="access-entry entry-card channel-entry"><span class="access-index">${String(index+1).padStart(2,'0')}</span><div class="access-main"><strong>${esc(entry.name)}</strong><div class="access-meta"><span><b>服务对象</b> ${esc(entry.audience)}</span><span><b>进入方式</b> ${esc(entry.access)}</span></div><div class="access-scope">${esc(entry.scope)}</div></div>${entry.url?`<a class="access-action" href="${esc(entry.url)}" target="_blank" rel="noopener noreferrer">打开官方入口 ↗</a>`:`<span class="access-action is-instruction">按说明进入</span>`}</article>`).join('')}</div>`;
+    }
+    function annualValue(value) {
+      const raw=String(value ?? '');
+      const risk=raw.match(/^(逾期率|不良率)(.+)$/);
+      if(risk) return `<span class="annual-value-label">${esc(risk[1])}</span><span class="annual-value-number">${esc(risk[2])}</span>`;
+      return esc(raw);
+    }
+    function annualValueClass(value) {
+      const raw=String(value ?? '');
+      if(/^(逾期率|不良率)/.test(raw)) return 'is-risk';
+      if(/^[\d,]+(?:\.\d+)?(?:笔|万笔)?$/.test(raw) && raw.length>8) return 'is-long-number';
+      if(raw.length>8 || raw.includes('/')) return 'is-text';
+      return '';
+    }
+    function annualReportSection(departmentId) {
+      const report=ANNUAL_REPORTS.departments[departmentId];
+      if(!report) return '';
+      const yearHeaders=ANNUAL_REPORTS.years.map((year,index)=>`<th scope="col" class="${index===ANNUAL_REPORTS.years.length-1?'latest':''}"><a href="${esc(ANNUAL_REPORTS.sources[index])}" target="_blank" rel="noopener noreferrer" aria-label="打开${year}年度报告官方原文">${year}↗</a></th>`).join('');
+      const table=report.metrics?.length?`<div class="annual-table-frame"><table class="annual-table" aria-label="${esc(report.label)}"><colgroup><col class="metric-col">${ANNUAL_REPORTS.years.map(()=>'<col class="year-col">').join('')}</colgroup><thead><tr><th scope="col">指标 / 口径</th>${yearHeaders}</tr></thead><tbody>${report.metrics.map(metric=>`<tr><th scope="row">${esc(metric.label)}<small>${esc(metric.type)} · ${esc(metric.unit)}</small></th>${metric.values.map((value,index)=>`<td class="${index===metric.values.length-1?'latest ':''}${annualValueClass(value)}">${annualValue(value)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'';
+      const facts=report.facts?.length?`<div class="annual-facts" aria-label="${esc(report.label)}">${report.facts.map((fact,index)=>`<article class="annual-fact"><time datetime="${ANNUAL_REPORTS.years[index]}"><a href="${esc(ANNUAL_REPORTS.sources[index])}" target="_blank" rel="noopener noreferrer" aria-label="打开${ANNUAL_REPORTS.years[index]}年度报告官方原文">${ANNUAL_REPORTS.years[index]}↗</a></time><p>${esc(fact)}</p></article>`).join('')}</div>`:'';
+      const notes=report.notes?.length?`<div class="annual-notes"><ul>${report.notes.map(note=>`<li>${esc(note)}</li>`).join('')}</ul></div>`:'';
+      return section('与本科室职责相关的中心年报数据（2021—2025）',`<div class="annual-scope"><strong>数据口径：</strong>${esc(ANNUAL_REPORTS.scope)} 不代表本科室绩效。</div><div class="annual-dataset-title">${esc(report.label)}</div>${table}${facts}${notes}<p class="annual-source-key">点击各年份可查看官方原文 · <a href="${esc(SOURCES.annualIndex)}" target="_blank" rel="noopener noreferrer">中心年报官方归档↗</a></p>`);
+    }
+
+    function reportNumber(value) {
+      if(typeof value!=='number') return esc(value);
+      return value.toLocaleString('zh-CN',{minimumFractionDigits:Number.isInteger(value)?0:2,maximumFractionDigits:2});
+    }
+    function reportScopeLine() {
+      return `<div class="report-scope-line"><strong>统计口径</strong><span>${esc(REPORT_DATA.scope)}</span></div>`;
+    }
+    function buildFlowChart() {
+      const width=1160, height=500, left=78, right=1090, top=52, bottom=424, max=260;
+      const x=index=>left+(right-left)*index/(REPORT_DATA.years.length-1);
+      const y=value=>bottom-(value/max)*(bottom-top);
+      const ticks=[0,50,100,150,200,250];
+      const grid=ticks.map(tick=>`<g><line class="flow-grid-line" x1="${left}" y1="${y(tick)}" x2="${right}" y2="${y(tick)}"></line><text class="flow-axis-label" x="${left-14}" y="${y(tick)+5}" text-anchor="end">${tick}</text></g>`).join('');
+      const years=REPORT_DATA.years.map((year,index)=>`<text class="flow-year" x="${x(index)}" y="${bottom+38}" text-anchor="middle">${year}</text>`).join('');
+      const series=REPORT_DATA.mainFlows.map(item=>{
+        const points=item.values.map((value,index)=>`${x(index)},${y(value)}`).join(' ');
+        const markers=item.values.map((value,index)=>{
+          const labelY=item.id==='loan'&&index===2?y(value)+32:item.id==='withdrawal'&&index===2?y(value)-20:y(value)-13;
+          return `<g><circle cx="${x(index)}" cy="${y(value)}" r="5.5" fill="#fff" stroke="${item.color}" stroke-width="3"></circle><text class="flow-value" x="${x(index)}" y="${labelY}" text-anchor="middle">${value.toFixed(2)}</text></g>`;
+        }).join('');
+        return `<polyline points="${points}" fill="none" stroke="${item.color}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline>${markers}`;
+      }).join('');
+      const eventX=x(2);
+      return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="2021至2025年缴存额、提取额和个人住房贷款发放额趋势"><g>${grid}</g><line class="flow-event-line" x1="${eventX}" y1="${top-8}" x2="${eventX}" y2="${bottom+6}"></line><text class="flow-event-label" x="${eventX+10}" y="${top-22}">2023 铁路业务并入口径事件</text>${series}${years}<text class="flow-axis-label" x="${left}" y="24">单位：亿元｜均为当年发生额</text></svg>`;
+    }
+    function flowLegend() {
+      return `<div class="flow-legend">${REPORT_DATA.mainFlows.map(item=>`<span><i style="--series:${item.color}"></i>${esc(item.label)}</span>`).join('')}</div>`;
+    }
+    function sparkSvg(item) {
+      const width=360,height=74,left=10,right=350,top=10,bottom=62;
+      const min=Math.min(...item.values),max=Math.max(...item.values),range=Math.max(max-min,1);
+      const x=index=>left+(right-left)*index/(item.values.length-1);
+      const y=value=>bottom-((value-min)/range)*(bottom-top);
+      const points=item.values.map((value,index)=>`${x(index)},${y(value)}`).join(' ');
+      const dots=item.values.map((value,index)=>`<circle class="${index===item.values.length-1?'spark-end':'spark-dot'}" cx="${x(index)}" cy="${y(value)}" r="${index===item.values.length-1?5:3.5}"></circle>`).join('');
+      return `<svg class="spark" viewBox="0 0 ${width} ${height}" aria-hidden="true" style="--spark:${item.color||'#138caf'}"><line class="spark-base" x1="${left}" y1="${bottom}" x2="${right}" y2="${bottom}"></line><polyline class="spark-line" points="${points}"></polyline>${dots}</svg>`;
+    }
+    function trendRows(items) {
+      return `<div class="trend-list" style="--trend-count:${items.length}">${items.map(item=>{
+        const start=item.values[0],end=item.values.at(-1);
+        const inference=item.analysisKind==='推断';
+        return `<article class="trend-row" data-metric="${esc(item.label)}"><div class="trend-label"><strong>${esc(item.label)}</strong><span>${esc(item.type||'年末存量')} · ${esc(item.unit)}</span></div><div class="trend-visual">${sparkSvg(item)}<div class="trend-analysis"><span class="trend-analysis-tag ${inference?'is-inference':''}">${esc(item.analysisKind||'计算')}</span><span>${esc(item.analysis||'')}</span></div></div><div class="trend-value"><div class="trend-range"><span class="trend-start" data-year="2021"><small>2021 · ${esc(item.unit)}</small><b>${reportNumber(start)}</b></span><i aria-hidden="true">→</i><span class="trend-end" data-year="2025"><small>2025 · ${esc(item.unit)}</small><b>${reportNumber(end)}</b></span></div><span class="trend-change" data-mode="${esc(item.changeMode||'absolute')}">2025较2021 <b>${esc(item.change||'—')}</b></span></div></article>`;
+      }).join('')}</div>`;
+    }
+    function renderOverview() {
+      return `<div class="report-view">${reportScopeLine()}<div class="overview-grid"><section class="report-panel flow-panel"><div class="panel-heading"><strong>归集、提取与贷款年度流量</strong>${flowLegend()}</div><div class="flow-chart">${buildFlowChart()}</div></section><aside class="insight-stack"><article class="insight-intro">基本盘持续扩容，缴存、提取与贷款发放走势分化。年度流量与年末余额分开观察、不混算；实缴单位、实缴职工属于年度覆盖规模，个贷率和年末缴存余额属于年末指标。实缴单位数增长快于实缴职工规模，单位侧服务对象可能更趋分散（汇总推断）。</article>${REPORT_DATA.insights.map(item=>`<article class="insight-row ${item.warm?'is-warm':''}"><div class="insight-number">${esc(item.value)}<small>${esc(item.meta)}</small></div><div class="insight-copy"><strong>${esc(item.title)}</strong><p>${esc(item.copy)}</p></div></article>`).join('')}</aside></div></div>`;
+    }
+    function renderStructure() {
+      const balances=REPORT_DATA.yearEndBalances.map((item,index)=>({...item,type:'年末存量',color:index===0?'#168aa9':'#6750a4'}));
+      return `<div class="report-view">${reportScopeLine()}<div class="structure-grid"><section class="report-panel trend-panel"><div class="panel-heading"><strong>制度覆盖与资金运行</strong><span>年度规模、当年比率、年末比率分开解释</span></div><div class="panel-analysis"><span class="analysis-badge">事实＋计算</span><span>实缴单位五年增长53.0%，明显快于实缴职工9.1%；<span class="analysis-badge is-inference">汇总推断</span> 单位侧服务对象可能更分散。个贷率2023见顶后回落，提取率近两年约70%。</span></div>${trendRows(REPORT_DATA.scaleAndOperation)}<div class="trend-note">推断边界：不能仅凭单位数与职工数增速差认定小微企业增加。口径校验：2023年报资金运用率段首年份疑似误写，74.63%已由同报告贷款段及余额复核归入2023；铁路业务并入口径事件需结合观察。</div></section><section class="report-panel trend-panel"><div class="panel-heading"><strong>住房支持结构与资金存量</strong><span>结构指标与年末存量分开解释</span></div><div class="panel-analysis is-structure"><span class="analysis-badge">事实＋计算</span><span>首套、二手房和租房提取三项占比均高于2021年，但分母不同、不得相加；两项年末余额五年增幅均超过50%。</span></div>${trendRows([...REPORT_DATA.benefitStructure,...balances])}<div class="trend-note">口径边界：占比分属贷款职工、贷款笔数和提取金额；余额属于年末存量，不能与年度流量同轴相加。</div></section></div></div>`;
+    }
+    function renderEvents() {
+      return `<div class="report-view events-view">${reportScopeLine()}<div class="narrative-strip">${REPORT_DATA.narrative.map((text,index)=>`<article class="narrative-item"><strong>${String(index+1).padStart(2,'0')}</strong> ${esc(text)}</article>`).join('')}</div><div class="event-rail">${REPORT_DATA.events.map(event=>{const sourceIndex=REPORT_DATA.years.indexOf(event.year);return `<article class="event-card ${event.break?'is-break':''}" data-year="${event.year}"><span class="event-year">${event.year}</span><h3>${esc(event.title)}</h3><div class="event-tags">${event.tags.map(tag=>`<span>${esc(tag)}</span>`).join('')}</div>${event.break?'<div class="event-boundary">口径事件：2023年起市中心全面接收铁路公积金业务；前后变化不可全部解释为自然增长。</div>':''}<a class="event-source" href="${esc(REPORT_DATA.sources[sourceIndex])}" target="_blank" rel="noopener noreferrer">查看${event.year}年报 ↗</a></article>`;}).join('')}</div></div>`;
+    }
+    function sourceLedger() {
+      return `<div class="source-ledger">${REPORT_DATA.years.map((year,index)=>`<a href="${esc(REPORT_DATA.sources[index])}" target="_blank" rel="noopener noreferrer"><strong>${year}</strong><span>南昌市住房公积金${year}年年度报告${year>=2024?'｜中心目录直链官方微信':''}</span><em>↗</em></a>`).join('')}<a href="${esc(SOURCES.annualIndex)}" target="_blank" rel="noopener noreferrer"><strong>归档</strong><span>南昌住房公积金管理中心信息公开年报目录</span><em>↗</em></a></div>`;
+    }
+    function renderMethod() {
+      return `<div class="report-view">${reportScopeLine()}<div class="method-grid"><section class="report-panel method-panel"><h3>阅读口径与红线</h3><div class="method-scope">主图只比较同为“当年发生额”的缴存额、提取额和贷款发放额；年末余额在结构视图单列，累计值不进入主图。</div><ol class="method-list">${REPORT_DATA.redLines.map(item=>`<li>${esc(item)}</li>`).join('')}</ol></section><section class="report-panel method-panel"><h3>五份官方年度报告</h3>${sourceLedger()}</section></div></div>`;
+    }
+    function renderAnnualSourceTrack() {
+      annualSourceTrack.innerHTML=`<strong>官方来源</strong>${REPORT_DATA.years.map((year,index)=>`<a href="${esc(REPORT_DATA.sources[index])}" target="_blank" rel="noopener noreferrer">${year}年报 ↗</a>`).join('')}<a href="${esc(SOURCES.annualIndex)}" target="_blank" rel="noopener noreferrer">官方归档 ↗</a><span class="source-boundary">中心合并口径 · 非科室绩效</span>`;
+    }
+    function renderAnnualView(view=annualView) {
+      annualView=view;
+      annualTabs.querySelectorAll('[data-annual-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.annualView===annualView)));
+      const views={overview:renderOverview,structure:renderStructure,events:renderEvents,method:renderMethod};
+      annualContent.innerHTML=(views[annualView]||renderOverview)();
+      annualContent.scrollTop=0;
+      requestAnimationFrame(updateAnnualScrollCue);
+    }
+
+    function updateAnnualScrollCue() {
+      const scrollable=annualContent.scrollHeight>annualContent.clientHeight+4;
+      const atEnd=annualContent.scrollTop+annualContent.clientHeight>=annualContent.scrollHeight-4;
+      const needsScroll=scrollable&&!atEnd;
+      annualScrollCue.classList.toggle('is-scrollable',needsScroll);
+      annualScrollCue.textContent=needsScroll?'可向下滚动查看完整内容 ↓':scrollable?'已显示完整内容｜数据不是科室绩效':'数据不是科室绩效｜2023年设口径事件标记';
+    }
+
+    function render() {
+      document.getElementById('filter-group').innerHTML=DATA.filters.map((f,i)=>`<button class="control-button filter-button" type="button" data-filter="${esc(f)}" aria-pressed="${i===0}">${esc(f)}</button>`).join('');
+      document.getElementById('leadership-layer').innerHTML=`<button class="node leadership-shell filterable" type="button" data-kind="leadership" data-id="leadership" data-tags="归集,提取,贷款,资金,客服,风险,数据" aria-label="查看领导决策层公开职务分工"><span class="leadership-roles">${LEADERSHIP_ROLES.map(role=>`<span class="leadership-role" data-qa-role="${role.id}"><span class="role-line"><b class="role-title role-title-full">${esc(role.title)}</b><b class="role-title role-title-short">${esc(role.id==='director'?'主任':role.id==='chief_accountant'?'总会计师':'副主任')}</b><i class="role-count">${esc(role.count)}</i></span><span class="role-responsibility role-responsibility-full">${esc(role.summary)}</span><span class="role-responsibility role-responsibility-short">${esc(role.short)}</span><span class="role-responsibility role-responsibility-low">${esc(role.low)}</span></span>`).join('')}</span><span class="leadership-foot">点击查看完整公开分工与依据</span></button>`;
+      document.getElementById('center-card').innerHTML=`<button class="node center-card filterable" type="button" data-kind="center" data-id="center" data-tags="${DATA.center.tags.join(',')}"><span class="eyebrow">管理主体 / ORGANIZATION</span><strong>南昌住房公积金管理中心</strong><p>执行管委会决策，负责住房公积金归集、管理和使用。</p><span class="center-kpis" aria-label="中心管理服务架构规模"><span class="center-kpi"><b>10</b><small>内设科室</small></span><span class="center-kpi"><b>12</b><small>公开入口</small></span></span><span class="nature">管理运行主体 · 点击查看依据</span></button>`;
+      document.getElementById('departments').innerHTML=Object.entries(clusterConfig).map(([cluster,cfg])=>{
+        const ds=DATA.departments.filter(d=>d.cluster===cluster); const cols=ds.length===3?3:2;
+        return `<section class="cluster" style="--cluster:${cfg.color}"><div class="cluster-head"><strong>${esc(cluster)}</strong><span>${cfg.label}</span></div><div class="dept-row" style="--cols:${cols}">${ds.map(d=>`<button class="node department filterable" type="button" data-kind="department" data-id="${d.id}" data-tags="${d.tags.join(',')}"><strong>${esc(d.name)}</strong><span>${esc(d.tags.join(' · '))}</span></button>`).join('')}</div></section>`;
+      }).join('');
+      document.getElementById('branches').innerHTML=DATA.branches.map(b=>`<button class="node branch filterable" type="button" data-kind="branch" data-id="${b.id}" data-tags="归集,提取,贷款,客服"><span class="branch-code">${esc(b.code)}</span><span><strong>${esc(b.name)}</strong><span>分支机构</span></span></button>`).join('');
+      document.getElementById('touchpoints').innerHTML=DATA.touchpoints.map(t=>`<button class="node touchpoint filterable" type="button" data-kind="touchpoint" data-id="${t.id}" data-tags="归集,提取,贷款,客服"><strong>${esc(t.name)}</strong><span>中心服务触点 · 非组织机构</span></button>`).join('');
+      document.getElementById('bank-box').innerHTML=`<button class="node bank filterable" type="button" data-kind="bank" data-id="bank" data-tags="归集,提取,贷款"><div class="bank-top"><strong>银行委托服务网络</strong><span>点击查看16个常规专窗</span></div><div class="bank-numbers"><div class="metric"><b>16</b><small>常规业务专窗</small></div><div class="metric"><b>12</b><small>银行品牌</small></div><div class="metric"><b>另16</b><small>县区贷后专窗</small></div></div><div class="bank-cats"><span>归集9项</span><span>提取8项</span><span>贷款5项</span><span>协议3项</span></div></button>`;
+      document.getElementById('digital-grid').innerHTML=`<div class="digital-anchor" aria-label="12项公开服务入口"><div><span class="digital-label">PUBLIC ACCESS</span><span class="digital-total">12</span><strong>公开服务入口</strong></div><p><span class="digital-boundary-full">按四类渠道聚合展示；入口数量不等于独立系统数量。</span><span class="digital-boundary-short">四类聚合<br>入口≠系统</span></p></div>`+DATA.online.map(o=>`<button class="node channel filterable" type="button" data-channel-track="${o.id}" data-kind="online" data-id="${o.id}" data-tags="${o.tags.join(',')}" aria-label="查看${esc(o.name)}${o.items.length}项公开入口"><div class="channel-head"><strong>${esc(o.name)}</strong><span>${o.items.length} 项入口</span></div><div class="chips">${o.items.map(i=>`<span class="chip">${esc(i)}</span>`).join('')}</div>${o.note?'<div class="channel-note">部分业务范围待中心确认</div>':''}</button>`).join('');
+      document.getElementById('external-grid').innerHTML=DATA.external.map(o=>`<button class="node external-card filterable" type="button" data-relation-track="${o.id}" data-kind="external" data-id="${o.id}" data-tags="${o.tags.join(',')}" aria-label="查看${esc(o.name)}协同关系"><div class="external-head"><strong>${esc(o.name)}</strong><span class="relation-tag">${esc(o.relation)}</span></div><div class="external-items external-items-full">${esc(o.items.join(' · '))}</div><div class="external-items external-items-compact">${esc(externalCompactText[o.id])}</div></button>`).join('');
+    }
+
+    function findNode(kind,id) {
+      if(kind==='leadership') return {id:'leadership',name:'领导决策层'};
+      if(kind==='center') return DATA.center;
+      if(kind==='department') return DATA.departments.find(x=>x.id===id);
+      if(kind==='branch') return DATA.branches.find(x=>x.id===id);
+      if(kind==='touchpoint') return DATA.touchpoints.find(x=>x.id===id);
+      if(kind==='online') return DATA.online.find(x=>x.id===id);
+      if(kind==='external') return DATA.external.find(x=>x.id===id);
+      return null;
+    }
+
+    function openDrawer(kind,id,trigger) {
+      lastFocused=trigger;
+      let title='详细信息', kicker='节点详情', html='';
+      if(kind==='governance') {
+        title='治理关系与口径边界'; kicker='GOVERNANCE / 决策—执行';
+        html=section('公开事实',`<p>南昌住房公积金管理委员会为决策机构；南昌住房公积金管理中心执行管委会决策，负责本行政区域住房公积金归集、管理和使用。两者关系标注为“决策—执行”，不表述为行政隶属。</p>`)+section('范围边界',`<p>当前母图聚焦南昌中心自身的管理与服务架构。</p><div class="boundary">省直分中心为管委会审议范围内的并列单元，非南昌中心内部机构。</div>`)+section('核验状态','<span class="status">公开资料已核验 · 2026-08-16</span>')+section('公开依据',links([['住房公积金管理委员会',SOURCES.governance],['中心简介',SOURCES.center],['机构设置与职能',SOURCES.organization]]));
+      } else if(kind==='leadership') {
+        title='领导决策层'; kicker='LEADERSHIP / 公开职务分工';
+        html=section('公开职务构成',meta([['党组书记、主任','1人'],['党组成员、总会计师','1人'],['党组成员、副主任','1人'],['班子合计','3人']]))+LEADERSHIP_ROLES.map(role=>section(`${esc(role.title)} · ${esc(role.count)}`,`<p>${esc(role.responsibility)}</p>${role.divisions?`<div class="boundary"><strong>分管范围：</strong>${esc(role.divisions)}</div>`:''}`)).join('')+section('口径说明','<p>本页仅展示公开职务、人数和职责分工，不展示领导姓名；总会计师按正式职务单列，不归入副主任人数。中心官网领导分工页简称“法规科”，本图按同日《机构设置与职能》统一为“政策法规科”。</p><span class="status">中心官网2026-06-23公开 · 2026-08-17核验</span>')+section('公开依据',links([['领导成员',SOURCES.leadership],['机构设置与职能',SOURCES.organization]]));
+      } else if(kind==='bank') {
+        title='银行委托服务网络'; kicker='BUSINESS OPERATIONS / 委托承办';
+        html=section('三组统计口径',meta([['常规业务专窗','<strong>16个</strong>，覆盖12个银行品牌'],['县区贷后专窗','<strong>另16个</strong>，仅承载限定贷后事项'],['公开事项','归集9项、提取8项、贷款5项、协议3项，共25个编号事项']]))+section('口径边界','<div class="boundary">常规专窗、县区贷后专窗、受委托银行和提取合作银行属于不同统计口径，不得相加为“32个综合专窗”。具体可办事项及购房提取地域限制以公开专窗清单为准。</div>')+section('16个常规住房公积金业务专窗',`<div class="bank-list">${DATA.bankWindows.map(([n,a])=>`<div class="bank-row"><div><strong>${esc(n)}</strong><span>${esc(a)}</span></div></div>`).join('')}</div>`)+section('公开依据',links([['银行住房公积金业务专窗（2026-06-30）',SOURCES.banks],['县区贷后业务专窗',SOURCES.loanAfter]]));
+      } else {
+        const item=findNode(kind,id); if(!item) return;
+        title=item.formal||item.name;
+        if(kind==='center') { kicker='MANAGEMENT / 管理运行主体'; html=section('公开职责',`<p>${esc(item.summary)}</p>`)+section('属性',meta([['机构性质',esc(item.nature)],['关系类型','管理运行主体 / 组织实施'],['核验状态','<span class="status">公开资料已核验</span>']]))+section('公开依据',links(item.sources)); }
+        if(kind==='department') { kicker='MANAGEMENT SUPPORT / 内设科室'; html=section('公开职责摘要',`<p>${esc(item.summary)}</p>`)+section('责任领域',chips(item.tags))+annualReportSection(item.id)+section('口径说明','<p>“核心业务、运营服务、风险规范、综合保障”仅作视觉聚合，不是中心正式组织层级。</p>')+section('公开依据',links([['机构设置与职能',SOURCES.organization],['中心年报官方归档',SOURCES.annualIndex]])); }
+        if(kind==='branch') { kicker='BUSINESS OPERATIONS / 分支机构'; html=section('公开信息',meta([['机构类型','分支机构'],['地址',esc(item.address)],['公开电话',esc(item.phone)],['核验状态','<span class="status">公开资料已核验</span>']]))+(item.note?section('业务边界',`<div class="boundary">${esc(item.note)}</div>`):section('公开职责摘要','<p>承担属地政策宣传解释、缴存管理、提取审批、个贷管理、财务记账、档案管理及与当地政府部门协调等工作。</p>'))+section('公开依据',links([['机构设置与职能',SOURCES.organization],['服务网点地址',SOURCES.outlets]])); }
+        if(kind==='touchpoint') { kicker='BUSINESS OPERATIONS / 中心服务触点'; html=section('公开信息',meta([['节点性质','中心服务触点，不是组织机构'],['地址',esc(item.address)],['公开热线',esc(item.hotline)],['核验状态','<span class="status">公开资料已核验</span>']]))+section('公开依据',links([['服务网点地址',SOURCES.outlets]])); }
+        if(kind==='online') { kicker='DIGITAL SERVICE / 公开可触达入口'; html=section('渠道定位',`<div class="access-summary">${esc(item.summary)}</div>`)+section(`${item.entries.length}项公开入口`,accessDirectory(item.entries))+section('内容边界',`<p>该组表示可公开触达的服务入口；多个入口可能共用同一业务后台，入口数量不等于独立系统能力数量。</p>${item.note?`<div class="boundary">${esc(item.note)}</div>`:''}`)+section('公开依据',links(item.sources)); }
+        if(kind==='external') { kicker='EXTERNAL COLLABORATION / 外部协同'; html=section('协同对象',chips(item.items))+section('关系与边界',meta([['关系类型',esc(item.relation)],['责任边界',item.note?esc(item.note):'按公开业务规则开展协同，不将外部单位表述为南昌中心下属。'],['核验状态',item.note&&item.note.includes('待中心确认')?'<span class="status warning">部分内容待中心确认</span>':'<span class="status">公开关系已核验</span>']]))+section('公开依据',links(item.sources)); }
+      }
+      drawerKicker.textContent=kicker; drawerTitle.textContent=title; drawerContent.innerHTML=html;
+      drawer.removeAttribute('inert'); pageShell.inert=true; skipLink.inert=true;
+      drawer.classList.add('is-open'); drawerBackdrop.classList.add('is-open'); drawer.setAttribute('aria-hidden','false'); drawerBackdrop.setAttribute('aria-hidden','false'); drawerClose.focus({preventScroll:true});
+      drawerContent.scrollTop=0;
+      requestAnimationFrame(()=>{ drawerContent.scrollTop=0; requestAnimationFrame(()=>{ drawerContent.scrollTop=0; }); });
+    }
+
+    function closeDrawer() {
+      if(!drawer.classList.contains('is-open')) return;
+      drawer.classList.remove('is-open'); drawerBackdrop.classList.remove('is-open'); drawer.setAttribute('aria-hidden','true'); drawerBackdrop.setAttribute('aria-hidden','true');
+      drawer.setAttribute('inert',''); pageShell.inert=false; skipLink.inert=false;
+      const focusTarget=lastFocused; lastFocused=null;
+      if(focusTarget?.isConnected) focusTarget.focus({preventScroll:true});
+    }
+    function trapDrawerFocus(event) {
+      if(event.key!=='Tab'||!drawer.classList.contains('is-open')) return;
+      const focusable=[...drawer.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(node=>!node.hasAttribute('inert')&&node.getClientRects().length);
+      if(!focusable.length) { event.preventDefault(); drawerClose.focus({preventScroll:true}); return; }
+      const first=focusable[0], last=focusable[focusable.length-1];
+      if(event.shiftKey&&document.activeElement===first) { event.preventDefault(); last.focus({preventScroll:true}); }
+      else if(!event.shiftKey&&document.activeElement===last) { event.preventDefault(); first.focus({preventScroll:true}); }
+    }
+    function openAnnualScene(trigger=annualEntry) {
+      if(drawer.classList.contains('is-open')) closeDrawer();
+      annualLastFocused=trigger;
+      annualView='overview';
+      renderAnnualView(annualView);
+      renderAnnualSourceTrack();
+      pageShell.inert=true;
+      skipLink.inert=true;
+      drawer.setAttribute('inert','');
+      annualScene.removeAttribute('inert');
+      annualScene.style.removeProperty('transition');
+      annualScene.style.removeProperty('visibility');
+      annualScene.style.removeProperty('opacity');
+      annualScene.classList.add('is-open');
+      annualScene.setAttribute('aria-hidden','false');
+      annualContent.scrollTop=0;
+      const focusAnnualBack=()=>annualBack.focus({preventScroll:true});
+      focusAnnualBack();
+      setTimeout(focusAnnualBack,0);
+      setTimeout(focusAnnualBack,40);
+    }
+    function closeAnnualScene() {
+      if(!annualScene.classList.contains('is-open')) return;
+      annualScene.classList.remove('is-open');
+      annualScene.setAttribute('aria-hidden','true');
+      annualScene.setAttribute('inert','');
+      annualScene.style.transition='none';
+      annualScrollCue.classList.remove('is-scrollable');
+      annualScrollCue.textContent='数据不是科室绩效｜2023年设口径事件标记';
+      annualScene.style.visibility='hidden';
+      annualScene.style.opacity='0';
+      pageShell.inert=false;
+      skipLink.inert=false;
+      const focusTarget=annualLastFocused;
+      annualLastFocused=null;
+      if(focusTarget?.isConnected) {
+        focusTarget.focus({preventScroll:true});
+        setTimeout(()=>focusTarget.focus({preventScroll:true}),0);
+      }
+    }
+    function trapAnnualFocus(event) {
+      if(event.key!=='Tab'||!annualScene.classList.contains('is-open')) return;
+      const focusable=[...annualScene.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(node=>!node.hasAttribute('inert')&&node.getClientRects().length);
+      if(!focusable.length) { event.preventDefault(); annualBack.focus({preventScroll:true}); return; }
+      const first=focusable[0], last=focusable[focusable.length-1];
+      if(event.shiftKey&&document.activeElement===first) { event.preventDefault(); last.focus({preventScroll:true}); }
+      else if(!event.shiftKey&&document.activeElement===last) { event.preventDefault(); first.focus({preventScroll:true}); }
+    }
+    function applyState() {
+      document.querySelectorAll('.filterable').forEach(node=>{
+        const tags=(node.dataset.tags||'').split(',').filter(Boolean); const filterMatch=activeFilter==='全部'||tags.includes(activeFilter);
+        let viewMatch=true; const zone=zoneMap[node.dataset.kind];
+        if(activeView==='management') viewMatch=['leadership','management','offline'].includes(zone);
+        if(activeView==='service') viewMatch=['offline','digital','external'].includes(zone);
+        if(activeView==='data') viewMatch=tags.includes('数据')||node.dataset.kind==='external';
+        node.classList.toggle('is-muted',!(filterMatch&&viewMatch)); node.classList.toggle('is-match',activeFilter!=='全部'&&filterMatch&&viewMatch);
+      });
+      const focus={management:['leadership','management','offline'],service:['offline','digital','external'],data:['digital','external']};
+      document.querySelectorAll('.zone').forEach(zone=>{ const isAll=activeView==='all'; const match=isAll||focus[activeView].includes(zone.dataset.zone); zone.classList.toggle('is-view-focus',!isAll&&match); zone.classList.toggle('is-view-muted',!isAll&&!match); });
+      const isRelated=activeFilter!=='全部';
+      filterStatus.textContent=isRelated?`${activeFilter}：关联检索｜非业务流程`:'全景关系';
+      filterStatus.classList.toggle('is-related',isRelated);
+    }
+    function reset() { activeFilter='全部'; activeView='all'; document.querySelectorAll('.filter-button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter==='全部'))); document.querySelectorAll('.view-button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view==='all'))); applyState(); closeDrawer(); }
+
+    render(); fitStage(); applyState();
+    addEventListener('resize',fitStage);
+    document.getElementById('filter-group').addEventListener('click',e=>{ const b=e.target.closest('.filter-button'); if(!b)return; activeFilter=b.dataset.filter; document.querySelectorAll('.filter-button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); applyState(); });
+    document.getElementById('view-group').addEventListener('click',e=>{ const b=e.target.closest('.view-button'); if(!b)return; activeView=b.dataset.view; document.querySelectorAll('.view-button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); applyState(); });
+    document.getElementById('reset-button').addEventListener('click',reset);
+    stage.addEventListener('click',e=>{ const node=e.target.closest('.node[data-kind]'); if(node) openDrawer(node.dataset.kind,node.dataset.id,node); });
+    drawerClose.addEventListener('click',closeDrawer); drawerBackdrop.addEventListener('click',closeDrawer);
+    annualEntry.addEventListener('click',()=>openAnnualScene(annualEntry));
+    annualBack.addEventListener('click',closeAnnualScene);
+    annualTabs.addEventListener('click',event=>{ const button=event.target.closest('[data-annual-view]'); if(!button) return; renderAnnualView(button.dataset.annualView); });
+    annualContent.addEventListener('scroll',updateAnnualScrollCue,{passive:true});
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&annualScene.classList.contains('is-open')) { e.preventDefault(); closeAnnualScene(); return; }
+      if(e.key==='Escape'&&drawer.classList.contains('is-open')) { e.preventDefault(); closeDrawer(); return; }
+      if(annualScene.classList.contains('is-open')) trapAnnualFocus(e); else trapDrawerFocus(e);
+    });
+    window.__ARCH_READY__=true;
+  </script>
+</body>
+</html>
